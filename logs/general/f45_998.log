@@ -1,0 +1,8 @@
+# (4,5) at G=0.998, bb46.py CANON=2 RELAX=rlt3 SPLIT=gap, 64 roots in one process, no local balls
+{"lp": 40000, "leaf_lp": 19775, "leaf_lin": 484, "leaf_local": 0, "unresolved": 0, "min_width": 0.2568359375, "stack": 30, "sec": 147}
+{"lp": 44575, "leaf_lp": 22056, "leaf_lin": 527, "leaf_local": 0, "unresolved": 0, "min_width": 0.2568359375, "sec": 165, "timed_out": false, "stack_left": 0}
+t998_w0.pkl replayed leaves 22583 {'lp': 22056, 'lin': 527, 'local': 0, 'fail': 0, 'minmargin': 1.538542431519991e-07}
+TOTAL {'lp': 22056, 'lin': 527, 'local': 0, 'fail': 0, 'minmargin': 1.538542431519991e-07} PASS
+t998_w0.pkl roots [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63] target 0.998 relax rlt3 canon 2 R_LOC 0.0 leaves 22583 sha256 1f6b1b5992259da2b36876589bb38f744ff1a8902cbc1be51651a669cc3c21d7
+missing roots: []
+COVER OK  bound: g >= G = 0.998 = 4494592428115755/4503599627370496  f <= 1.002004008016032

@@ -1,0 +1,4 @@
+(m,n)=(4,6) R=0.045: 48 facets, minimum rigorous bound 1.009e-02 LEMMA HOLDS
+(m,n)=(4,7) R=0.030: 56 facets, minimum rigorous bound 5.258e-03 LEMMA HOLDS
+(m,n)=(3,7) R=0.0065: 42 facets, minimum rigorous bound 9.679e-04 LEMMA HOLDS
+(m,n)=(4,5) R=0.0009: 40 facets, minimum rigorous bound 1.309e-04 LEMMA HOLDS

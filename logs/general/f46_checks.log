@@ -1,0 +1,34 @@
+# f(4,6) sanity / soundness checks, 2026-12-23 (bb46.py CANON=2 RELAX=rlt3 SPLIT=gap)
+## (3,5) full proof re-run with canonical form v2 at G=0.91209558646302, R_LOC=0.044 (lemma 0.0492), 64 roots, one process:
+{"lp": 15892, "leaf_lp": 7778, "leaf_lin": 336, "leaf_local": 64, "unresolved": 0, "min_width": 0.04779052734375, "sec": 38, "timed_out": false, "stack_left": 0}
+verify46.py 0.0492 /tmp/c35g_w0.pkl: TOTAL {'lp': 7778, 'lin': 336, 'local': 64, 'fail': 0, 'minmargin': 6.933721201997658e-05} PASS
+## (3,5) at 0.915 > g*(3,5) (must not close), no local balls, tlim 300 s:
+[exited with code 0]
+## (4,6) root 0 at 0.95 > g*(4,6) (must not close), no local balls, tlim 150 s:
+{"lp": 60417, "leaf_lp": 25872, "leaf_lin": 266, "leaf_local": 0, "unresolved": 4147, "min_width": 0.0001919865608215332, "sec": 150, "timed_out": true, "stack_left": 114}
+## (3,5) at 0.91 (below g*), v2: bb46 then verify46 PASS (4578 LP leaves, 20 linear)
+## tamper tests on q46x/root0_w0.pkl (a: LP leaf 100 removed; b: all duals zeroed; c: target set to 0.96); last number = count of 'LP leaf fails' lines
+== tamper46a
+uncovered box (no split left) tamper46a_w0.pkl [0.706787109375, 0.0, -0.236328125, -0.236328125, -0.707763671875, 0.624267578125, 0.0, -0.31884765625, -0.707763671875, -0.781494140625, 0.48828125, 0.0
+FAIL: unused leaves 7409
+tamper46a_w0.pkl replayed leaves 117 {'lp': 105, 'lin': 12, 'local': 0, 'fail': 3834, 'minmargin': 0.001216113529074571}
+TOTAL {'lp': 105, 'lin': 12, 'local': 0, 'fail': 3834, 'minmargin': 0.001216113529074571} FAIL
+0
+== tamper46b
+tamper46b_w0.pkl replayed leaves 7527 {'lp': 7134, 'lin': 265, 'local': 128, 'fail': 7134, 'minmargin': -0.94280904158207}
+TOTAL {'lp': 7134, 'lin': 265, 'local': 128, 'fail': 7134, 'minmargin': -0.94280904158207} FAIL
+7134
+== tamper46c
+uncovered box (no split left) tamper46c_w0.pkl [0.694091796875, 0.0, -0.266357421875, -0.266357421875, -0.72021484375, 0.60986328125, 0.0, -0.3505859375, -0.72021484375, -0.79296875, 0.47021484375, 0.
+FAIL: unused leaves 7527
+tamper46c_w0.pkl replayed leaves 0 {'lp': 0, 'lin': 0, 'local': 0, 'fail': 3852, 'minmargin': None}
+TOTAL {'lp': 0, 'lin': 0, 'local': 0, 'fail': 3852, 'minmargin': None} FAIL
+0
+## Knuth tree-size estimates (knuth46.py; extra 1 = rlt2, 3 = rlt3; CANON=2 marked)
+v1+rootlemma: (4,6) 0.85 rlt: 1.84e6, rlt2: 1.45e6, rlt3: 1.33e6; 0.90 rlt: 1.22e7, rlt2: 1.24e7; rlt3 0.88: 6.98e6, 0.90: 1.46e7
+CANON=2 rlt3: (4,6) 0.88: 5.47e3, 0.90: 1.24e4, 0.93: 6.3e4, 0.94: 9.81e4, 0.95 (>g*): 4.95e5 (finite only because no dive hit the optimum)
+CANON=2 rlt3: (4,7) 0.80: 4.72e4, 0.86: 1.01e6, 0.88: 3.51e6 (g*(4,7)=0.8918); (4,5) 0.99: 3.95e3, 0.996: 7.07e3, 0.998: 6.1e3, 0.999: 1.07e4
+## superseded run: form v1 + root lemma + rlt2 at G=0.85 (/home/user/runs/q46_085), stopped after 15 roots (all verified PASS); not used
+15
+## (3,7) with v2 at G0=0.70181463472205, R_LOC 0.0094, all roots in one process: stopped (incomplete), not used:
+{"lp": 283176, "leaf_lp": 138648, "leaf_lin": 5564, "leaf_local": 320, "unresolved": 0, "min_width": 0.010650634765625, "sec": 889, "timed_out": true, "stack_left": 60}

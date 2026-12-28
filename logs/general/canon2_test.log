@@ -1,0 +1,6 @@
+(4, 6) W g 0.9428090415820634 checks at G=g*+1e-9 (True, True, True)
+(4, 6) random 20000 bad 0
+(3, 5) W g 0.9120955864630136 checks at G=g*+1e-9 (True, True, True)
+(3, 5) random 20000 bad 0
+(3, 7) W g 0.7018146347220415 checks at G=g*+1e-9 (True, True, True)
+(3, 7) random 20000 bad 0

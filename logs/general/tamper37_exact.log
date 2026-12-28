@@ -1,0 +1,6 @@
+== root63 with LP leaf 500 removed
+FAIL: unused leaves 16859
+tamper63_drop.pkl replayed leaves 509 {'lp': 501, 'lin': 8, 'local': 0, 'fail': 8496, 'minmargin': 0.0009222219733630279}
+TOTAL {'lp': 501, 'lin': 8, 'local': 0, 'fail': 8496, 'minmargin': 0.0009222219733630279} FAIL
+== root63 with all duals zeroed
+TOTAL {'lp': 16753, 'lin': 616, 'local': 0, 'fail': 16753, 'minmargin': -0.70181463472205} FAIL

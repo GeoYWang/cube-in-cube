@@ -1,0 +1,6 @@
+/home/user/runs/c35gap.log
+{"lp": 8073, "leaf_lp": 3986, "leaf_lin": 86, "leaf_local": 20, "unresolved": 0, "min_width": 0.0625, "maxdepth_width": 9.0, "sec": 37, "timed_out": false, "stack_left": 0}
+/home/user/runs/c35plain.log
+{"lp": 30741, "leaf_lp": 15351, "leaf_lin": 24, "leaf_local": 20, "unresolved": 0, "min_width": 0.0625, "maxdepth_width": 9.0, "sec": 120, "timed_out": false, "stack_left": 0}
+/home/user/runs/c35rlt.log
+{"lp": 11117, "leaf_lp": 5551, "leaf_lin": 0, "leaf_local": 20, "unresolved": 0, "min_width": 0.0625, "maxdepth_width": 9.0, "sec": 48, "timed_out": false, "stack_left": 0}

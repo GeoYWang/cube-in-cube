@@ -1,0 +1,6 @@
+facet E[12]=-1: LP 0.000101  rigorous lower bound [0.000101, 0.000101]
+facet E[13]=+1: LP 0.083339  rigorous lower bound [0.083339, 0.083339]
+facet E[13]=-1: LP 0.083339  rigorous lower bound [0.083339, 0.083339]
+facet E[14]=+1: LP 0.046256  rigorous lower bound [0.046256, 0.046256]
+facet E[14]=-1: LP 0.174170  rigorous lower bound [0.174170, 0.174170]
+minimum rigorous bound over facets: 0.0001014547999395614 LEMMA HOLDS

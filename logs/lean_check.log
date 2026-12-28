@@ -1,0 +1,15 @@
+def CubeInCube.CubeFits : ℕ → ℕ → ℝ → Prop :=
+fun m n s =>
+  ∃ c U,
+    U.transpose * U = 1 ∧
+      ∀ (x : Fin m → ℝ),
+        (∀ (i : Fin m), 0 ≤ x i ∧ x i ≤ 1) → ∀ (j : Fin n), 0 ≤ c j + s * U.mulVec x j ∧ c j + s * U.mulVec x j ≤ 1
+@cubeFits_iff : ∀ {m n : ℕ} {s : ℝ},
+  0 ≤ s → (CubeFits m n s ↔ ∃ U, U.transpose * U = 1 ∧ ∀ (j : Fin n), s * ∑ i, |U j i| ≤ 1)
+cubeFits_3_5 : CubeFits 3 5 (2 * √2 - √3)
+'CubeInCube.cubeFits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeInCube.cubeFits_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m5.414s
+user	0m4.024s
+sys	0m1.233s

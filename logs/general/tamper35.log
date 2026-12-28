@@ -1,0 +1,27 @@
+tamper test of verify.py (fixed version), leaves_lp[500] removed from main35_w3.pkl:
+removing leaves_lp index 500 box [0.71875 0.25    0.     ] ...
+Tue Dec 22 17:41:30 UTC 2026
+17:41:32 Traceback (most recent call last):
+17:41:32 File "/mnt/project-files/open-problems/cube-in-cube/code/verify.py", line 184, in <module>
+17:41:32 main()
+17:41:32 ~~~~^^
+17:41:32 File "/mnt/project-files/open-problems/cube-in-cube/code/verify.py", line 136, in main
+17:41:32 stored = np.load(D['local_file']).reshape(-1, N)
+17:41:32 ~~~~~~~^^^^^^^^^^^^^^^^^
+17:41:32 File "/usr/local/lib/python3.13/dist-packages/numpy/lib/_npyio_impl.py", line 454, in load
+17:41:32 fid = stack.enter_context(open(os.fspath(file), "rb"))
+17:41:32 ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+17:41:32 FileNotFoundError: [Errno 2] No such file or directory: 'logs/opt35_images.npy'
+Tue Dec 22 17:41:49 UTC 2026
+17:42:19 uncovered box /home/user/runs/tamper35_w3.pkl [0.71875, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.5, 0.0, -1.0, 0.0] [1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 0.5, 0.5, 0.5, 1.0, 0.5, -0.5, 0.5]
+17:43:33 /home/user/runs/tamper35_w3.pkl replayed leaves 80793 {'lp': 80645, 'lin': 52, 'local': 96, 'fail': 1}
+17:43:33 TOTAL {'lp': 80645, 'lin': 52, 'local': 96, 'fail': 1} FAIL
+
+same tampered file, ORIGINAL verify.py (before fix), 240 s timeout: number of 'uncovered box' lines printed:
+3293205 uncovered box /home/user/runs/tamper35_w3.pkl
+      1 uncovered boxexit 124 at 17:48:23
+untampered main35_w3.pkl with the fixed verify.py (regression): TOTAL {"lp": 80646, 'lin': 52, 'local': 96, 'fail': 0} PASS
+
+real	1m37.500s
+user	1m35.203s
+sys	0m0.375s

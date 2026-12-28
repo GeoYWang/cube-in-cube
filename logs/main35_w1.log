@@ -1,0 +1,4 @@
+{"lp": 50000, "leaf_lp": 24984, "leaf_lin": 0, "leaf_local": 30, "unresolved": 0, "min_width": 0.0625, "stack": 18, "sec": 188}
+{"lp": 100000, "leaf_lp": 49963, "leaf_lin": 12, "leaf_local": 64, "unresolved": 0, "min_width": 0.0625, "stack": 14, "sec": 415}
+{"lp": 150000, "leaf_lp": 74939, "leaf_lin": 41, "leaf_local": 90, "unresolved": 0, "min_width": 0.0625, "stack": 7, "sec": 654}
+{"lp": 162194, "leaf_lp": 81031, "leaf_lin": 52, "leaf_local": 96, "unresolved": 0, "min_width": 0.0625, "sec": 709}

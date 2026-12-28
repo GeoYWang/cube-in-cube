@@ -1,0 +1,128 @@
+/home/user/runs/q46x/root0_w0.pkl replayed leaves 7527 {'lp': 7134, 'lin': 265, 'local': 128, 'fail': 0, 'minmargin': 0.001216113529074571}
+TOTAL {'lp': 7134, 'lin': 265, 'local': 128, 'fail': 0, 'minmargin': 0.001216113529074571} PASS
+/home/user/runs/q46x/root1_w0.pkl replayed leaves 21742 {'lp': 20433, 'lin': 925, 'local': 384, 'fail': 0, 'minmargin': 7.612716372917093e-05}
+TOTAL {'lp': 20433, 'lin': 925, 'local': 384, 'fail': 0, 'minmargin': 7.612716372917093e-05} PASS
+/home/user/runs/q46x/root2_w0.pkl replayed leaves 21782 {'lp': 20462, 'lin': 936, 'local': 384, 'fail': 0, 'minmargin': 7.61271637297746e-05}
+TOTAL {'lp': 20462, 'lin': 936, 'local': 384, 'fail': 0, 'minmargin': 7.61271637297746e-05} PASS
+/home/user/runs/q46x/root3_w0.pkl replayed leaves 7470 {'lp': 7084, 'lin': 258, 'local': 128, 'fail': 0, 'minmargin': 0.0003744353129954238}
+TOTAL {'lp': 7084, 'lin': 258, 'local': 128, 'fail': 0, 'minmargin': 0.0003744353129954238} PASS
+/home/user/runs/q46x/root4_w0.pkl replayed leaves 7455 {'lp': 7068, 'lin': 259, 'local': 128, 'fail': 0, 'minmargin': 0.001120925998843561}
+TOTAL {'lp': 7068, 'lin': 259, 'local': 128, 'fail': 0, 'minmargin': 0.001120925998843561} PASS
+/home/user/runs/q46x/root5_w0.pkl replayed leaves 21825 {'lp': 20503, 'lin': 938, 'local': 384, 'fail': 0, 'minmargin': 7.612716373050725e-05}
+TOTAL {'lp': 20503, 'lin': 938, 'local': 384, 'fail': 0, 'minmargin': 7.612716373050725e-05} PASS
+/home/user/runs/q46x/root6_w0.pkl replayed leaves 21662 {'lp': 20355, 'lin': 923, 'local': 384, 'fail': 0, 'minmargin': 7.61271637286521e-05}
+TOTAL {'lp': 20355, 'lin': 923, 'local': 384, 'fail': 0, 'minmargin': 7.61271637286521e-05} PASS
+/home/user/runs/q46x/root7_w0.pkl replayed leaves 7536 {'lp': 7144, 'lin': 264, 'local': 128, 'fail': 0, 'minmargin': 0.0006137164732088067}
+TOTAL {'lp': 7144, 'lin': 264, 'local': 128, 'fail': 0, 'minmargin': 0.0006137164732088067} PASS
+/home/user/runs/q46x/root8_w0.pkl replayed leaves 8096 {'lp': 7692, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.00037980623830965955}
+TOTAL {'lp': 7692, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.00037980623830965955} PASS
+/home/user/runs/q46x/root9_w0.pkl replayed leaves 22547 {'lp': 21217, 'lin': 946, 'local': 384, 'fail': 0, 'minmargin': 0.0001945316895672461}
+TOTAL {'lp': 21217, 'lin': 946, 'local': 384, 'fail': 0, 'minmargin': 0.0001945316895672461} PASS
+/home/user/runs/q46x/root10_w0.pkl replayed leaves 22640 {'lp': 21304, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 0.0002238677665139325}
+TOTAL {'lp': 21304, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 0.0002238677665139325} PASS
+/home/user/runs/q46x/root11_w0.pkl replayed leaves 7812 {'lp': 7416, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.0001945316895672244}
+TOTAL {'lp': 7416, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.0001945316895672244} PASS
+/home/user/runs/q46x/root12_w0.pkl replayed leaves 7814 {'lp': 7418, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.0005841163291586698}
+TOTAL {'lp': 7418, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.0005841163291586698} PASS
+/home/user/runs/q46x/root13_w0.pkl replayed leaves 22618 {'lp': 21282, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 0.00019453168956727062}
+TOTAL {'lp': 21282, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 0.00019453168956727062} PASS
+/home/user/runs/q46x/root14_w0.pkl replayed leaves 22569 {'lp': 21236, 'lin': 949, 'local': 384, 'fail': 0, 'minmargin': 0.00021661231585414783}
+TOTAL {'lp': 21236, 'lin': 949, 'local': 384, 'fail': 0, 'minmargin': 0.00021661231585414783} PASS
+/home/user/runs/q46x/root15_w0.pkl replayed leaves 8099 {'lp': 7695, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.00019453168956724612}
+TOTAL {'lp': 7695, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.00019453168956724612} PASS
+/home/user/runs/q46x/root16_w0.pkl replayed leaves 8095 {'lp': 7691, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 1.8839278442451577e-06}
+TOTAL {'lp': 7691, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 1.8839278442451577e-06} PASS
+/home/user/runs/q46x/root17_w0.pkl replayed leaves 22849 {'lp': 21547, 'lin': 918, 'local': 384, 'fail': 0, 'minmargin': 3.460221242671245e-06}
+TOTAL {'lp': 21547, 'lin': 918, 'local': 384, 'fail': 0, 'minmargin': 3.460221242671245e-06} PASS
+/home/user/runs/q46x/root18_w0.pkl replayed leaves 22647 {'lp': 21306, 'lin': 957, 'local': 384, 'fail': 0, 'minmargin': 0.00020768889889475315}
+TOTAL {'lp': 21306, 'lin': 957, 'local': 384, 'fail': 0, 'minmargin': 0.00020768889889475315} PASS
+/home/user/runs/q46x/root19_w0.pkl replayed leaves 8110 {'lp': 7716, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0001842816809020254}
+TOTAL {'lp': 7716, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0001842816809020254} PASS
+/home/user/runs/q46x/root20_w0.pkl replayed leaves 8151 {'lp': 7757, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.00015141013021424172}
+TOTAL {'lp': 7757, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.00015141013021424172} PASS
+/home/user/runs/q46x/root21_w0.pkl replayed leaves 22911 {'lp': 21581, 'lin': 946, 'local': 384, 'fail': 0, 'minmargin': 3.4602212108086623e-06}
+TOTAL {'lp': 21581, 'lin': 946, 'local': 384, 'fail': 0, 'minmargin': 3.4602212108086623e-06} PASS
+/home/user/runs/q46x/root22_w0.pkl replayed leaves 22552 {'lp': 21242, 'lin': 926, 'local': 384, 'fail': 0, 'minmargin': 0.00019718394484223735}
+TOTAL {'lp': 21242, 'lin': 926, 'local': 384, 'fail': 0, 'minmargin': 0.00019718394484223735} PASS
+/home/user/runs/q46x/root23_w0.pkl replayed leaves 8114 {'lp': 7700, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 1.8839278439784035e-06}
+TOTAL {'lp': 7700, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 1.8839278439784035e-06} PASS
+/home/user/runs/q46x/root24_w0.pkl replayed leaves 8082 {'lp': 7661, 'lin': 293, 'local': 128, 'fail': 0, 'minmargin': 0.00013581481086953363}
+TOTAL {'lp': 7661, 'lin': 293, 'local': 128, 'fail': 0, 'minmargin': 0.00013581481086953363} PASS
+/home/user/runs/q46x/root25_w0.pkl replayed leaves 22522 {'lp': 21182, 'lin': 956, 'local': 384, 'fail': 0, 'minmargin': 9.135136601342401e-05}
+TOTAL {'lp': 21182, 'lin': 956, 'local': 384, 'fail': 0, 'minmargin': 9.135136601342401e-05} PASS
+/home/user/runs/q46x/root26_w0.pkl replayed leaves 22203 {'lp': 20860, 'lin': 959, 'local': 384, 'fail': 0, 'minmargin': 9.431526767589974e-05}
+TOTAL {'lp': 20860, 'lin': 959, 'local': 384, 'fail': 0, 'minmargin': 9.431526767589974e-05} PASS
+/home/user/runs/q46x/root27_w0.pkl replayed leaves 7982 {'lp': 7564, 'lin': 290, 'local': 128, 'fail': 0, 'minmargin': 0.0002098210326556228}
+TOTAL {'lp': 7564, 'lin': 290, 'local': 128, 'fail': 0, 'minmargin': 0.0002098210326556228} PASS
+/home/user/runs/q46x/root28_w0.pkl replayed leaves 7967 {'lp': 7549, 'lin': 290, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103265908923}
+TOTAL {'lp': 7549, 'lin': 290, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103265908923} PASS
+/home/user/runs/q46x/root29_w0.pkl replayed leaves 22534 {'lp': 21198, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 2.716736364582653e-05}
+TOTAL {'lp': 21198, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 2.716736364582653e-05} PASS
+/home/user/runs/q46x/root30_w0.pkl replayed leaves 22247 {'lp': 20898, 'lin': 965, 'local': 384, 'fail': 0, 'minmargin': 9.207153510856952e-05}
+TOTAL {'lp': 20898, 'lin': 965, 'local': 384, 'fail': 0, 'minmargin': 9.207153510856952e-05} PASS
+/home/user/runs/q46x/root31_w0.pkl replayed leaves 8112 {'lp': 7692, 'lin': 292, 'local': 128, 'fail': 0, 'minmargin': 5.748212740482662e-06}
+TOTAL {'lp': 7692, 'lin': 292, 'local': 128, 'fail': 0, 'minmargin': 5.748212740482662e-06} PASS
+/home/user/runs/q46x/root32_w0.pkl replayed leaves 8060 {'lp': 7664, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103265473136}
+TOTAL {'lp': 7664, 'lin': 268, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103265473136} PASS
+/home/user/runs/q46x/root33_w0.pkl replayed leaves 22298 {'lp': 20978, 'lin': 936, 'local': 384, 'fail': 0, 'minmargin': 9.431526769120073e-05}
+TOTAL {'lp': 20978, 'lin': 936, 'local': 384, 'fail': 0, 'minmargin': 9.431526769120073e-05} PASS
+/home/user/runs/q46x/root34_w0.pkl replayed leaves 22566 {'lp': 21248, 'lin': 934, 'local': 384, 'fail': 0, 'minmargin': 9.135136601369837e-05}
+TOTAL {'lp': 21248, 'lin': 934, 'local': 384, 'fail': 0, 'minmargin': 9.135136601369837e-05} PASS
+/home/user/runs/q46x/root35_w0.pkl replayed leaves 8061 {'lp': 7671, 'lin': 262, 'local': 128, 'fail': 0, 'minmargin': 0.00013581481086971176}
+TOTAL {'lp': 7671, 'lin': 262, 'local': 128, 'fail': 0, 'minmargin': 0.00013581481086971176} PASS
+/home/user/runs/q46x/root36_w0.pkl replayed leaves 8068 {'lp': 7678, 'lin': 262, 'local': 128, 'fail': 0, 'minmargin': 2.7167363645360988e-05}
+TOTAL {'lp': 7678, 'lin': 262, 'local': 128, 'fail': 0, 'minmargin': 2.7167363645360988e-05} PASS
+/home/user/runs/q46x/root37_w0.pkl replayed leaves 22426 {'lp': 21095, 'lin': 947, 'local': 384, 'fail': 0, 'minmargin': 9.207153512082517e-05}
+TOTAL {'lp': 21095, 'lin': 947, 'local': 384, 'fail': 0, 'minmargin': 9.207153512082517e-05} PASS
+/home/user/runs/q46x/root38_w0.pkl replayed leaves 22458 {'lp': 21153, 'lin': 921, 'local': 384, 'fail': 0, 'minmargin': 2.7167363645564195e-05}
+TOTAL {'lp': 21153, 'lin': 921, 'local': 384, 'fail': 0, 'minmargin': 2.7167363645564195e-05} PASS
+/home/user/runs/q46x/root39_w0.pkl replayed leaves 8107 {'lp': 7709, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103266237463}
+TOTAL {'lp': 7709, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00020982103266237463} PASS
+/home/user/runs/q46x/root40_w0.pkl replayed leaves 8254 {'lp': 7856, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00018428168089661834}
+TOTAL {'lp': 7856, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00018428168089661834} PASS
+/home/user/runs/q46x/root41_w0.pkl replayed leaves 22436 {'lp': 21109, 'lin': 943, 'local': 384, 'fail': 0, 'minmargin': 0.00021123212427091813}
+TOTAL {'lp': 21109, 'lin': 943, 'local': 384, 'fail': 0, 'minmargin': 0.00021123212427091813} PASS
+/home/user/runs/q46x/root42_w0.pkl replayed leaves 22716 {'lp': 21409, 'lin': 923, 'local': 384, 'fail': 0, 'minmargin': 3.4602212386433847e-06}
+TOTAL {'lp': 21409, 'lin': 923, 'local': 384, 'fail': 0, 'minmargin': 3.4602212386433847e-06} PASS
+/home/user/runs/q46x/root43_w0.pkl replayed leaves 8126 {'lp': 7732, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0004386787048036581}
+TOTAL {'lp': 7732, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0004386787048036581} PASS
+/home/user/runs/q46x/root44_w0.pkl replayed leaves 8130 {'lp': 7736, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0004939823380149544}
+TOTAL {'lp': 7736, 'lin': 266, 'local': 128, 'fail': 0, 'minmargin': 0.0004939823380149544} PASS
+/home/user/runs/q46x/root45_w0.pkl replayed leaves 22555 {'lp': 21236, 'lin': 935, 'local': 384, 'fail': 0, 'minmargin': 6.624156881198706e-05}
+TOTAL {'lp': 21236, 'lin': 935, 'local': 384, 'fail': 0, 'minmargin': 6.624156881198706e-05} PASS
+/home/user/runs/q46x/root46_w0.pkl replayed leaves 22655 {'lp': 21339, 'lin': 932, 'local': 384, 'fail': 0, 'minmargin': 3.4602211525966708e-06}
+TOTAL {'lp': 21339, 'lin': 932, 'local': 384, 'fail': 0, 'minmargin': 3.4602211525966708e-06} PASS
+/home/user/runs/q46x/root47_w0.pkl replayed leaves 8336 {'lp': 7938, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00015141013022195197}
+TOTAL {'lp': 7938, 'lin': 270, 'local': 128, 'fail': 0, 'minmargin': 0.00015141013022195197} PASS
+/home/user/runs/q46x/root48_w0.pkl replayed leaves 7884 {'lp': 7480, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.0001854528519721376}
+TOTAL {'lp': 7480, 'lin': 276, 'local': 128, 'fail': 0, 'minmargin': 0.0001854528519721376} PASS
+/home/user/runs/q46x/root49_w0.pkl replayed leaves 22824 {'lp': 21496, 'lin': 944, 'local': 384, 'fail': 0, 'minmargin': 3.158585770561699e-05}
+TOTAL {'lp': 21496, 'lin': 944, 'local': 384, 'fail': 0, 'minmargin': 3.158585770561699e-05} PASS
+/home/user/runs/q46x/root50_w0.pkl replayed leaves 22793 {'lp': 21440, 'lin': 969, 'local': 384, 'fail': 0, 'minmargin': 0.00020768889891020697}
+TOTAL {'lp': 21440, 'lin': 969, 'local': 384, 'fail': 0, 'minmargin': 0.00020768889891020697} PASS
+/home/user/runs/q46x/root51_w0.pkl replayed leaves 7972 {'lp': 7573, 'lin': 271, 'local': 128, 'fail': 0, 'minmargin': 8.829953797323362e-05}
+TOTAL {'lp': 7573, 'lin': 271, 'local': 128, 'fail': 0, 'minmargin': 8.829953797323362e-05} PASS
+/home/user/runs/q46x/root52_w0.pkl replayed leaves 8004 {'lp': 7603, 'lin': 273, 'local': 128, 'fail': 0, 'minmargin': 8.829953797332769e-05}
+TOTAL {'lp': 7603, 'lin': 273, 'local': 128, 'fail': 0, 'minmargin': 8.829953797332769e-05} PASS
+/home/user/runs/q46x/root53_w0.pkl replayed leaves 22844 {'lp': 21493, 'lin': 967, 'local': 384, 'fail': 0, 'minmargin': 3.15858577056408e-05}
+TOTAL {'lp': 21493, 'lin': 967, 'local': 384, 'fail': 0, 'minmargin': 3.15858577056408e-05} PASS
+/home/user/runs/q46x/root54_w0.pkl replayed leaves 22697 {'lp': 21373, 'lin': 940, 'local': 384, 'fail': 0, 'minmargin': 0.00020811300540596529}
+TOTAL {'lp': 21373, 'lin': 940, 'local': 384, 'fail': 0, 'minmargin': 0.00020811300540596529} PASS
+/home/user/runs/q46x/root55_w0.pkl replayed leaves 7886 {'lp': 7470, 'lin': 288, 'local': 128, 'fail': 0, 'minmargin': 0.00018545285197654147}
+TOTAL {'lp': 7470, 'lin': 288, 'local': 128, 'fail': 0, 'minmargin': 0.00018545285197654147} PASS
+/home/user/runs/q46x/root56_w0.pkl replayed leaves 7505 {'lp': 7091, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.003424338236299551}
+TOTAL {'lp': 7091, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.003424338236299551} PASS
+/home/user/runs/q46x/root57_w0.pkl replayed leaves 21871 {'lp': 20527, 'lin': 960, 'local': 384, 'fail': 0, 'minmargin': 9.382301109673312e-05}
+TOTAL {'lp': 20527, 'lin': 960, 'local': 384, 'fail': 0, 'minmargin': 9.382301109673312e-05} PASS
+/home/user/runs/q46x/root58_w0.pkl replayed leaves 21822 {'lp': 20486, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 9.399909058619587e-05}
+TOTAL {'lp': 20486, 'lin': 952, 'local': 384, 'fail': 0, 'minmargin': 9.399909058619587e-05} PASS
+/home/user/runs/q46x/root59_w0.pkl replayed leaves 7523 {'lp': 7109, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.0003220488314702736}
+TOTAL {'lp': 7109, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.0003220488314702736} PASS
+/home/user/runs/q46x/root60_w0.pkl replayed leaves 7521 {'lp': 7106, 'lin': 287, 'local': 128, 'fail': 0, 'minmargin': 0.000553168293013123}
+TOTAL {'lp': 7106, 'lin': 287, 'local': 128, 'fail': 0, 'minmargin': 0.000553168293013123} PASS
+/home/user/runs/q46x/root61_w0.pkl replayed leaves 21889 {'lp': 20547, 'lin': 958, 'local': 384, 'fail': 0, 'minmargin': 9.586437240059829e-05}
+TOTAL {'lp': 20547, 'lin': 958, 'local': 384, 'fail': 0, 'minmargin': 9.586437240059829e-05} PASS
+/home/user/runs/q46x/root62_w0.pkl replayed leaves 21832 {'lp': 20494, 'lin': 954, 'local': 384, 'fail': 0, 'minmargin': 9.484088794509463e-05}
+TOTAL {'lp': 20494, 'lin': 954, 'local': 384, 'fail': 0, 'minmargin': 9.484088794509463e-05} PASS
+/home/user/runs/q46x/root63_w0.pkl replayed leaves 7522 {'lp': 7108, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.0034243382362741303}
+TOTAL {'lp': 7108, 'lin': 286, 'local': 128, 'fail': 0, 'minmargin': 0.0034243382362741303} PASS

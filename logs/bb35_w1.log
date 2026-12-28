@@ -1,0 +1,4 @@
+{"lp": 20000, "pruned_lp": 6225, "pruned_inf": 3763, "pruned_local": 16, "min_width": 0.05700597415393834, "max_depth_boxes": 0, "stack": 24, "sec": 54}
+{"lp": 40000, "pruned_lp": 13771, "pruned_inf": 6213, "pruned_local": 30, "min_width": 0.05700597415393834, "max_depth_boxes": 0, "stack": 18, "sec": 107}
+{"lp": 120000, "pruned_lp": 44596, "pruned_inf": 15361, "pruned_local": 88, "min_width": 0.05700597415393834, "max_depth_boxes": 0, "stack": 14, "sec": 318}
+{"lp": 131826, "pruned_lp": 49649, "pruned_inf": 16224, "pruned_local": 96, "min_width": 0.05700597415393834, "max_depth_boxes": 0, "sec": 350, "unresolved": 0}
