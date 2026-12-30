@@ -1,0 +1,16 @@
+$ python3 check_shift.py --table PATH_TO/Rupert/Exploration/Local
+1. algebra: all identities hold
+2. lemma: 400 random families; second moments kept to 1.5e-15 (relative), largest excess of a coordinate sum 2.8e-16
+3. m=2 n=301: lambda=148.5469, pure columns 0, impurity 1.960 -> 24 mixed columns after 260 steps, multiplicities [140, 137], off-diagonal 9e-12, shortest row 149.512879
+3. m=2 n=700: lambda=347.6960, pure columns 0, impurity 2.308 -> 26 mixed columns after 569 steps, multiplicities [337, 337], off-diagonal 1e-12, shortest row 349.385578
+3. m=3 n=902: lambda=298.1938, pure columns 0, impurity 3.718 -> 84 mixed columns after 502 steps, multiplicities [272, 271, 275], off-diagonal 3e-11, shortest row 299.247376
+3. m=3 n=1801: lambda=598.4230, pure columns 0, impurity 2.868 -> 81 mixed columns after 1056 steps, multiplicities [573, 572, 575], off-diagonal 3e-11, shortest row 599.429518
+3. m=4 n=2203: lambda=548.2745, pure columns 0, impurity 4.957 -> 184 mixed columns after 851 steps, multiplicities [502, 505, 507, 505], off-diagonal 3e-11, shortest row 549.266823
+3. m=5 n=4004: lambda=798.6743, pure columns 0, impurity 5.318 -> 336 mixed columns after 1298 steps, multiplicities [736, 736, 730, 732, 734], off-diagonal 8e-11, shortest row 799.380066
+4. identity fails for some n = qm+1, q <= 2m-4, for all 3 <= m <= 200; smallest ratio 1.1336
+   f(3,4)^2 + 1 = 2.01492478937849,  f(3,7)^2 = 2.03027636839555
+   f(m,m+1)^2 - 1, m=3..8: ['0.01492', '0.00168', '0.000187', '2.078e-5', '2.309e-6', '2.565e-7']
+5. table: 2200 entries, 1875 pairs (n, n+m); strict inequality in 700
+   largest n with strict inequality, and (2m-4)m+1: {1: (None, -1), 2: (None, 1), 3: (7, 7), 4: (17, 17), 5: (31, 31), 6: (49, 49), 7: (71, 71), 8: (89, 97)}
+   strict although n = -d mod m with d | m: []
+PASS

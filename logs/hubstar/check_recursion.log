@@ -1,0 +1,7 @@
+$ python3 check_recursion.py PATH_TO/Rupert/Exploration/Local cube_21_53.csv
+table entries: 2200
+entries covered by Theorem 1: 865  disagreements: []
+recursion with g from Theorem 1: 227 pairs, 222 agree (largest relative difference of f^2-1: 1.2e-28), table smaller: [(23, 32), (23, 38), (23, 40), (23, 43), (24, 43)], larger: []
+cube_21_53.csv: size (21, 53)  max |XX^T - lam I| = 4.9e-15  f(21,53)^2 >= 2.1250205801  table 2.1250074722  f(23,58)^2 table 2.1250205406
+improved entries: 121
+ratios n/m at which the best known value decreases: none
