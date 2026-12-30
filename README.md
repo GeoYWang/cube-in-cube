@@ -1,10 +1,50 @@
-# Largest m-cube in the unit n-cube: f(3,5), f(3,7), f(4,5), f(4,6)
+# Largest m-cube in the unit n-cube
 
 f(m,n) is the largest edge of an m-dimensional cube contained in the unit n-cube (Croft–Falconer–Guy,
-*Unsolved Problems in Geometry*, 1991). Known before: f(1,n) = √n; f(m,n) = √(n/m) when m | n;
-f(2,n) = √((4n−3)/8) for odd n; f(3,4) = 1.00743… (DeVicci Shultz; Huber–Shultz–Wetzel 2018).
-This repository adds four exact values. All four are computer-assisted proofs; every leaf certificate was re-checked
-in exact rational (integer) arithmetic by our own checkers. Only the f(3,5) lower bound and the reformulation are in Lean.
+*Unsolved Problems in Geometry*, 1991). This repository holds the code, logs and Lean files of two papers:
+
+- **[A]** *The largest m-cube in the unit n-cube when n ≡ −d (mod m), d | m, and a question of Shultz* (31 December 2026),
+  https://doi.org/10.5281/zenodo.25807853. Written proofs; the exact formula and the answer for large n are also
+  verified in Lean 4. No computer search.
+- **[B]** *The largest m-cube in the unit n-cube: exact values for (m,n) = (3,5), (3,7) and (4,6)* (30 December 2026,
+  version 2.0: 31 December 2026), https://doi.org/10.5281/zenodo.25799405. Computer-assisted proofs: branch and bound
+  with exact certificates.
+
+Known before: f(1,n) = √n; f(m,n) = √(n/m) when m | n; f(2,n) = √((4n−3)/8) for odd n; f(3,4) = 1.00743…
+(DeVicci Shultz). Xiang and Yao determined f(n−1,n) for all n. Ligocki has independently determined f(3,n) for all n,
+by a partly computer-assisted proof.
+
+## Results of [A]
+
+1. **Exact formula.** If n = (q+1)m − d with q ≥ 1, d | m and p = m/d, then
+
+       f(m,n)² = q + (p − 1)/(√p + √2)².
+
+   | (m,n) | f(m,n) | remark |
+   |---|---|---|
+   | (4,7) | **3/√2 − 1 = 1.1213203435596…** | conjectured in [B] |
+   | (4,6) | **3/(2√2) = 1.0606601717798…** | proof without computer search |
+   | (3,3q+2) | **√(q + 10 − 4√6)** | q = 1 gives 2√2 − √3 |
+
+   For all these pairs f(km,kn) = f(m,n) for every k. In general this conjecture of [B] is open; the smallest open
+   case is f(6,8) = f(3,4).
+2. **Shultz's question.** Shultz proved f(m,n+m)² ≥ f(m,n)² + 1 and asked whether equality always holds. It holds for
+   all n ≥ 25m⁴. For every m ≥ 3 it fails for some n; the first failure is f(3,7)² = 2.03027… > f(3,4)² + 1 = 2.01492….
+3. **Bounds and constructions.** Upper bounds for every ratio n/m, and a recursive construction of large cubes for
+   1 < n/m < 2. This construction, direct sums, identity blocks and one local search improve 121 of the 2,200 lower bounds
+   in Ligocki's table (`numeric-logs/hubstar/improved_lower_bounds.csv`).
+
+With n ≤ 8 the only pairs for which f(m,n) is not known are (5,7), (5,8) and (6,8).
+
+Lean theorems (`lean/`): `f_main` (the formula), `f_4_7`, `f_4_6`, `f_3_5`, `scale_invariance`, `f_add` (equality for
+n ≥ 25m⁴). `lean/README.md` says what is not formalised. Numerical tests of the proofs: `code/check_hubstar_proof.py`,
+`code/check_shift.py`, `code/check_recursion.py`, with logs in `logs/hubstar/`.
+
+## Results of [B]
+
+All four are computer-assisted proofs; every leaf certificate was re-checked in exact rational (integer) arithmetic by
+our own checkers. These proofs are not formalised; the values for (3,5) and (4,6) are now also proved in Lean, by the
+method of [A].
 
 | (m,n) | f(m,n) | proof |
 |---|---|---|
@@ -12,10 +52,12 @@ in exact rational (integer) arithmetic by our own checkers. Only the f(3,5) lowe
 | (3,7) | **1.4248776678703154574…**, root of f⁸+4f⁷−4f⁶−24f⁵+2f⁴+36f³−8f²−8f+25 | explicit cube (exact) + B&B, 4,716,072 LP leaves, exact re-check |
 | (4,6) | **3√2/4 = 1.0606601717798212…** (= f(2,3)) | explicit cube (exact) + B&B, 914,534 LP leaves, exact re-check |
 | (4,5) | **1.00083944685934978860…**, root of a degree-28 polynomial | Krawczyk existence proof of the optimum + B&B, 678,376 LP leaves, exact re-check |
-| (4,7) | 1.1213203 ≤ f(4,7) ≤ 1.1904762 (conjectured 3/√2 − 1) | bracket only |
 
-f(4,5) equals the best scale of Hervay's staircase poses for the 5-cube, i.e. the conjectured Nieuwland number ν(5).
+f(4,5) equals the best scale of Hervay's staircase poses for the 5-cube; by Xiang and Yao it is the Nieuwland number ν(5).
 f(4,6) = f(2,3): the optimal 4-cube is two copies of the optimal square in the 3-cube.
+An earlier branch-and-bound bracket f(4,7) ≤ 1.1904762 (REPORT.md §12.3) is superseded by [A].
+
+The sections from here to "Lower bounds" describe the method of [B].
 
 ## Reformulation
 
@@ -73,8 +115,13 @@ Python 3 with numpy, scipy, mpmath, sympy; the fast B&B (`fastlp*.py`, `bb_gener
 `highspy`. The verifiers do not use the LP solver.
 
 ```
-# Lean: reformulation and the (3,5) lower bound (Lean v4.34.1, Mathlib v4.34.1)
+# Lean: reformulation, exact formula, equality for n ≥ 25m⁴ (Lean v4.34.1, Mathlib v4.34.1)
 cd lean && lake exe cache get && lake build && lake env lean Check.lean
+
+# Numerical tests of the proofs in [A]; the table is Exploration/Local in github.com/tjligocki/Rupert (commit 7f0baee)
+python3 code/check_hubstar_proof.py 120 7
+python3 code/check_shift.py --table PATH_TO/Rupert/Exploration/Local
+python3 code/check_recursion.py PATH_TO/Rupert/Exploration/Local numeric-logs/hubstar/cube_21_53.csv
 
 # (3,5), fastest route (pivoted form v2, one core, under a minute), then the exact check:
 cd code
@@ -94,12 +141,18 @@ The exact command lines and parameters of every run are in the logs and in REPOR
 - Prior work checked on 2026-12-23: the numberdb catalogue (issue #491, 2 Dec 2026) lists only the classical cases as
   proved; web and GitHub issue/PR searches found no proof of these values.
 - The checkers are our own Python. Nothing here is formally verified except the Lean files.
+- The proofs of [A], its Lean files and its check programs were produced in a dialogue between the author and Claude
+  (Anthropic), starting from the conjectures and numerical evidence of [B].
 
 ## References
 
 - H. T. Croft, K. J. Falconer, R. K. Guy, *Unsolved Problems in Geometry*, Springer 1991.
-- K. R. Pechenick DeVicci Shultz, *Largest m-cube in an n-cube: partial solution*, KITP preprint 13-142.
+- K. R. Pechenick DeVicci Shultz, *Largest m-cube in an n-cube: partial solution*, preprint NSF-ITP-13-142, Kavli
+  Institute for Theoretical Physics, 2013 (results of 1996). The original address no longer works;
+  [archived copy](https://web.archive.org/web/20231019095801/https://www.kitp.ucsb.edu/sites/default/files/preprints/2013/13-142.pdf).
 - G. Huber, K. P. Shultz, J. E. Wetzel, *The n-cube is Rupert*, Amer. Math. Monthly 125 (2018) 505–512.
+- Z. Xiang, R. Yao, *Polytope skeletons and Nieuwland constants*, arXiv:2612.43497.
+- T. J. Ligocki, *Rupert: work on the generalized Rupert problem*, github.com/tjligocki/Rupert.
 - B. Hervay, nopert-nieuwland-lean (staircase poses for the hypercube), github.com/bence-hervay/nopert-nieuwland-lean.
 
 License: MIT (see `LICENSE`). 
