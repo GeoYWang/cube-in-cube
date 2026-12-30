@@ -1,6 +1,8 @@
 # Largest m-cube in an n-cube: f(3,5) = 2√2 − √3
 
-Date: 2026-12-22. Folder: `open-problems/cube-in-cube/`. Nothing here has been posted or submitted anywhere.
+Date: 2026-12-22 (§§1–8); later rounds are dated in their headings. The results of §§1–12 are published in
+https://doi.org/10.5281/zenodo.25799405. **§13 (31 December 2026) is newer and settles f(4,7), which §§6, 9 and 12 treat
+as open.**
 
 ## 1. Result
 
@@ -392,8 +394,73 @@ polynomial in `logs/lower_exact_45.log`). Lower bound: §9.6 (Krawczyk). Upper b
 (`logs/general/f47_084_roots.log`, `verify47_084.log`, `cover47_084.log`, `f47_084_sha256.txt`; leaf files /home/user/runs/q47).
 
 ### 12.4 Next steps
+
+(The first item is superseded: f(4,7) = 3/√2 − 1 is proved in §13 without a branch and bound.)
+
 - (4,7) at the exact value: local radius 0.045 is proved (§9.2); Knuth estimates with v2 + rlt3: 4.7e4 nodes at 0.80, 2.9e5 at
   0.84 (real run: 3.7e5), 1.0e6 at 0.86, 3.5e6 at 0.88 (g* = 0.8918); a run at g* with local balls R_LOC 0.044 looks like
   ~5–20 CPU-hours — try it with `queue46b.sh` (MN="4 7", TARGET just above g*, RLOC=0.044, RLEM=0.045; images2.py gives the
   v2 images). (3,7) with v2 would be an independent re-check of §11 (a partial run reached 283k LPs with 60 boxes left).
 - Formalisation: canonical form v2 and the root-box lemma are short arguments; the leaf certificates are rational LP duals.
+
+## 13. Exact formula for n ≡ −d (mod m), d | m, and Shultz's question (30–31 December 2026)
+
+The proofs are in *The largest m-cube in the unit n-cube when n ≡ −d (mod m), d | m, and a question of Shultz* ([A] in
+README.md), https://doi.org/10.5281/zenodo.25807853. This section lists the statements, the files and the checks. No branch and bound is used.
+
+### 13.1 Statements
+
+- **Theorem 1.** If d | m, p = m/d, q ≥ 1 and n = (q+1)m − d, then f(m,n)² = q + (p−1)/(√p+√2)².
+  So f(4,7) = 3/√2 − 1, f(4,6) = 3/(2√2), f(3,3q+2)² = q + 10 − 4√6, and f(km,kn) = f(m,n) for all these pairs and all k.
+- **Theorem 2.** Upper bounds for every ratio n/m = q + ρ. With δ = 1 − ρ: f² ≤ q + ρ²/2 for ρ ≤ 1/2;
+  f² ≤ q + ρ²/2 + ρ − 1/2 for ρ ≥ 1/2; f² ≤ q + (1−δ)/(1+√(2δ))² for 0 < δ ≤ 0.3735….
+- **Theorem 3.** 1 − f(m,n)⁻² ≤ e^(14−2n/(n−m)) for m < n; so f(k(n−1),kn)² ≤ 1/(1−e^(14−2n)) for all k and n ≥ 8.
+- **Theorem 4 (Shultz's question).** f(m,n+m)² = f(m,n)² + 1 for all n ≥ 25m⁴. Equality holds for all n ≥ m only if
+  m ≤ 2; for m ≥ 3 it fails for some n = qm+1 with 1 ≤ q ≤ 2m−4.
+- **Theorem 5.** A recursive construction for 1 < n/m < 2, and a conjecture on when it is optimal. The conjecture gives
+  f(5,7)² = 1.0243506403…, f(5,8)² = 298 − 72√17 and f(6,8) = f(3,4).
+
+Source of the question: K. R. Pechenick DeVicci Shultz, preprint NSF-ITP-13-142 (2013), inequality on p. 27, question on
+p. 53. The value f(3,7) of §11 already gives the smallest counterexample: f(3,7)² = 2.03027636839555 >
+f(3,4)² + 1 = 2.01492478937849. For m = 3 Ligocki's values of f(3,n) show that equality fails only for n = 4 and
+n = 7; his notes list the extension of such a finiteness statement to all m as an open problem.
+
+### 13.2 What this changes in §§1–12
+
+- (4,7): settled. The branch-and-bound run proposed in §12.4 is not needed.
+- (3,5), (4,6): second proofs, without computer search and verified in Lean. (4,5) is also covered by Xiang and Yao.
+  Of the values in §§1–12 only f(3,7) still needs the branch and bound here; Ligocki has an independent proof.
+- With n ≤ 8, only (5,7), (5,8) and (6,8) remain open.
+
+### 13.3 Lean
+
+`lean/CubeInCube/`: `HubStar.lean`, `HubStarExact.lean`, `HalfInteger.lean`, `Main.lean` (Theorem 1), `Shift.lean`
+(Theorem 4(a)). Clean build of 8,932 jobs with no warnings; no `sorry`; every checked theorem depends only on `propext`,
+`Classical.choice` and `Quot.sound` (`logs/lean_check.log`). Not formalised: Theorem 2 for ρ > 1/2 in part (a) and for
+s > 9/40 in part (b), Theorems 3, 4(b) and 5, and the equivalences in Proposition 2.2 of the paper.
+
+### 13.4 Numerical tests of the written proofs (`logs/hubstar/`)
+
+- `check_hubstar_proof.py 120 7`: runs the proof of the hub-star bound on random matrices and checks every inequality.
+  135,695 matrices, 34,300 row eliminations, no violation.
+- `check_shift.py`: algebraic identities (sympy); the reduction lemma on 400 random families; the whole reduction on six
+  matrices with no pure column, the largest of size 5 × 4004: at most 336 mixed columns remain, every unit vector occurs
+  at least 137 times, rows stay orthogonal to 1e-10; the failure for every 3 ≤ m ≤ 200. PASS.
+- `check_recursion.py`: Theorem 1 covers 865 of the 2,200 entries of Ligocki's table (commit 7f0baee) and agrees with all
+  of them. The recursion with g from Theorem 1 applies to 227 pairs: 222 agree with the table, in 5 the table value is smaller,
+  in none larger.
+
+### 13.5 Data (`numeric-logs/hubstar/`)
+
+- `improved_lower_bounds.csv`: 121 entries of that table with a larger cube (direct sums, identity blocks, Theorem 5, and one
+  cube from a local search).
+- `cube_21_53.csv`: that cube, a 21 × 53 matrix, f(21,53)² ≥ 2.1250205801 (table: 2.1250074722).
+- In the table, 700 of the 1,875 pairs (m,n), (m,n+m) with n+m ≤ 100 satisfy f(m,n+m)² ≥ f(m,n)² + 1 strictly. For
+  3 ≤ m ≤ 7 the largest such n is (2m−4)m + 1, that is 7, 17, 31, 49, 71.
+
+### 13.6 Open
+
+- f(km,kn) = f(m,n) in general; smallest open case f(6,8) = f(3,4). It is equivalent to f being a nondecreasing function
+  of n/m.
+- Is n = (2m−4)m + 1 the last failure of equality in Theorem 4 for every m ≥ 3?
+- The conjecture after Theorem 5, in particular (5,7) and (5,8).
