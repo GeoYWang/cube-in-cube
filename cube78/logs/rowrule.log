@@ -1,0 +1,3 @@
+S3.prob: 83 row records, 10234 random points tested (6366 skipped), smallest best gain 1.000077779
+S4.prob: 914 row records, 43967 random points tested (16033 skipped), smallest best gain 1.000140505
+S5.prob: 3654 row records, 49668 random points tested (10332 skipped), smallest best gain 1.000198303

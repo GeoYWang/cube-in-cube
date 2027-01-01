@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\comp}[1]{\textup{\texttt{#1}}}
+
+\title{The largest cubes in dimensions $7$ and $8$:\\ computer-assisted proofs for $f(5,7)$, $f(5,8)$ and $f(6,8)$}
+\author{Draft note for Yujia Wang}
+\date{1 January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f(m,n)$ be the largest edge length of an $m$-dimensional cube contained in the unit $n$-dimensional cube. We give
+computer-assisted proofs of $f(5,7)=1.0121020898\ldots$, of $f(5,8)=9\sqrt2-2\sqrt{34}=1.0660182716\ldots$ and of $f(6,8)=f(3,4)=1.0074347568\ldots$. With
+these values $f(m,n)$ is known for all $m\le n\le8$. The equality $f(6,8)=f(3,4)$ is an instance
+of the conjecture $f(km,kn)=f(m,n)$ for a ratio $n/m$ that was not known before. The proof for $(5,7)$ reduces the problem to matrices with a ``hub'' row and treats those with a
+branch-and-bound search. The proofs for $(6,8)$ and $(5,8)$ are inductions on the number of rows, with a piecewise linear potential function
+of the column norms; the computer is needed for inequalities that involve a single row of the matrix, and for branch-and-bound searches in which every row has a large entry. Every search produces a
+certificate that is verified by an independent program, and the estimates near the extremal matrices are carried out in rational arithmetic.
+\end{abstract}
+
+\section{Introduction}
+
+For integers $1\le m\le n$ let $f(m,n)$ be the largest edge length of an $m$-dimensional cube contained in $[0,1]^n$; see
+\cite[Section~B4]{CFG}, \cite{Shultz}, \cite{XY}, \cite{L}, \cite{W}, \cite{W2} for the history and for known values. In the range $n\le8$ only the
+values $f(5,7)$, $f(5,8)$ and $f(6,8)$ have been open. We determine them.
+
+\begin{theorem}\label{thm:57}
+$f(5,7)^2=\lambda_{5,7}$, where $\lambda_{5,7}=1.02435064033973477\ldots$ is the root in $(1,\frac{11}{10})$ of
+\begin{equation}\label{eq:57}
+ (\lambda-1)(\lambda-3)+4(3\lambda-1)d^2=4(\lambda+1)\,d\,\sqrt{3(\lambda-1)}\,,\qquad d=1-\sqrt{\lambda/2}\,.
+\end{equation}
+Hence $f(5,7)=1.01210208988013396\ldots$
+\end{theorem}
+
+\begin{theorem}\label{thm:58}
+$f(5,8)^2=298-72\sqrt{17}$, that is, $f(5,8)=9\sqrt2-2\sqrt{34}=1.06601827166725\ldots$
+\end{theorem}
+
+\begin{theorem}\label{thm:68}
+$f(6,8)=f(3,4)=1.00743475688427937\ldots$, the root near $1$ of $4x^8-28x^6-7x^4+16x^2+16=0$.
+\end{theorem}
+
+The three numbers are the edge lengths of the best cubes that were known; see the table in \cite{L}. The value of $f(3,4)$ is due to Shultz~\cite{Shultz}. The inequality $f(km,kn)\ge f(m,n)$ is also due to her, and equality is conjectured
+in \cite{W} and \cite{L}; it was known for $n\equiv-d\pmod m$, $d\mid m$, by \cite{W2}, which does not include $(3,4)$.
+
+The proofs are computer-assisted. What is done by the computer is stated in Lemmas~\ref{lem:V46} and~\ref{lem:H57} for $(5,7)$, in Lemmas~\ref{lem:row} and~\ref{lem:dom} for $(6,8)$, and in Lemmas~\ref{lem:row58} and~\ref{lem:S58} for $(5,8)$; how it is done, and how the output was checked, is described in Section~\ref{sec:comp}. The rest of the argument is by hand.
+
+\section{Preliminaries}
+
+A \emph{$\lambda$-matrix} is a real $M\times N$ matrix $X$ with $XX^{T}=\lambda I_M$. Its columns are $x_1,\dots,x_N$; the entries of the column $x_l$
+are $x_{il}$. It is \emph{admissible} if $\norm{x_l}_1\le1$ for all $l$. The rows of a $\lambda$-matrix are the edge vectors of a cube of
+edge length $\sqrt\lambda$, and its projection to the $l$-th coordinate axis is an interval of length $\norm{x_l}_1$. Hence $f(M,N)^2$ is the largest
+$\lambda$ for which there is an admissible $M\times N$ $\lambda$-matrix. If $X$ is an admissible $\lambda'$-matrix and $\lambda<\lambda'$, then
+$\sqrt{\lambda/\lambda'}\,X$ is a $\lambda$-matrix all of whose column norms are $<1$. Permutations of rows and columns and sign changes
+of rows and columns preserve all these properties.
+
+\subsection{A maximiser with multipliers}
+
+\begin{lemma}\label{lem:kkt}
+Let $c_1,\dots,c_N\in(0,1]$, let $Y$ be an $M\times N$ $\lambda_1$-matrix with $\norm{y_l}_1\le c_l$ for all $l$, and let $0<\lambda_*<\lambda_1$. Then there are
+$\lambda>\lambda_*$, a $\lambda$-matrix $X$ with $\norm{x_l}_1\le c_l$ for all $l$, a symmetric
+matrix $\Lambda$ and numbers $\mu_1,\dots,\mu_N>0$ such that $\Lambda x_l\in\mu_l\,\partial\norm{x_l}_1$ for all $l$, that is,
+$(\Lambda x_l)_i=\mu_l\sgn(x_{il})$ if $x_{il}\ne0$, and $\abs{(\Lambda x_l)_i}\le\mu_l$ if $x_{il}=0$.
+\end{lemma}
+
+\begin{proof}
+Choose $\varepsilon>0$ with $\lambda_1-\varepsilon N>\lambda_*$ and maximise $\lambda-\varepsilon\sum_l\norm{x_l}_1$ over the compact set of all
+pairs $(X,\lambda)$, $\lambda\ge0$, such that $X$ is a $\lambda$-matrix with $\norm{x_l}_1\le c_l$ for all $l$. The maximum is at least $\lambda_1-\varepsilon N$, so a maximiser has
+$\lambda>\lambda_*$. By the multiplier rule for locally Lipschitz functions there are $\lambda_0\in\{0,1\}$, numbers $\nu_l\ge0$ with
+$\nu_l(c_l-\norm{x_l}_1)=0$ and a symmetric matrix $\Lambda$, not all zero, with
+$\Lambda x_l\in(\lambda_0\varepsilon+\nu_l)\,\partial\norm{x_l}_1$ for all $l$ and $\tr\Lambda=2\lambda_0$. If $\lambda_0=0$, then
+$0=\lambda\tr\Lambda=\sum_lx_l^T\Lambda x_l=\sum_l\nu_l\norm{x_l}_1=\sum_l\nu_lc_l$, so all $\nu_l$ vanish, $\Lambda X=0$ and $\Lambda=0$, a contradiction.
+So $\lambda_0=1$, and $\mu_l=\varepsilon+\nu_l>0$.
+\end{proof}
+
+A column is called \emph{pure} if it has exactly one nonzero entry.
+
+\begin{lemma}\label{lem:pure}
+In the situation of Lemma~\ref{lem:kkt} the following holds.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\abs{\Lambda_{ab}}\le\Lambda_{bb}$ for all $a,b$.
+\item Let $a$ be a row for which $\Lambda_{aa}$ is maximal. If $\abs{x_{al}}>\frac12$, then the column $x_l$ is pure.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\Lambda XX^T=\lambda\Lambda$, we have $\lambda\Lambda_{ab}=\sum_l(\Lambda x_l)_a\,x_{bl}$. Hence
+\[
+ \lambda\abs{\Lambda_{ab}}\le\sum_l\mu_l\abs{x_{bl}}=\sum_l(\Lambda x_l)_bx_{bl}=\lambda\Lambda_{bb} .
+\]
+
+(b) Let $p=\Lambda_{aa}$; by (a) all entries of $\Lambda$ have absolute value at most $p$. Let $x=x_l$ be a column that is not pure, with
+$\xi=x_{al}\ne0$; we may assume $\xi>0$. Put $g=\norm x_1\le1$, $\mu=\mu_l$ and $r=x-\xi e_a$. Then $(\Lambda x)_a=\mu$, $x^T\Lambda x=\mu g$, and
+\[
+ \mu(g-2\xi)+p\xi^2=x^T\Lambda x-2\xi(\Lambda x)_a+\xi^2p=r^T\Lambda r\le p\norm r_1^2=p(g-\xi)^2 ,
+\]
+so $(g-2\xi)(pg-\mu)\ge0$. Moreover $\mu=\abs{(\Lambda x)_a}\le p\norm x_1=pg$. If $\mu<pg$, then $\xi\le g/2\le\frac12$, as claimed. Suppose that $\mu=pg$. Then
+$\abs{\Lambda_{ab}}=p$ for every $b$ in the support of $x$; choose such a $b\ne a$, and let $\sigma=\sgn\Lambda_{ab}$. By (a) also $\Lambda_{bb}=p$, so there is
+equality in (a) for the pair $(b,a)$: for every column $l'$ with $x_{al'}\ne0$ we have $(\Lambda x_{l'})_b=\sigma\mu_{l'}\sgn(x_{al'})$. If also
+$x_{bl'}\ne0$, then $(\Lambda x_{l'})_b=\mu_{l'}\sgn(x_{bl'})$, so $\sgn(x_{al'}x_{bl'})=\sigma$. Thus all nonzero products $x_{al'}x_{bl'}$ have the same
+sign, and the one with $l'=l$ is not zero. This contradicts the orthogonality of the rows $a$ and $b$.
+\end{proof}
+
+\begin{corollary}\label{cor:hub}
+In the situation of Lemma~\ref{lem:kkt} suppose that $\lambda>1$ and that every row of $X$ has an entry of absolute value $>\frac12$. Then, up to permutations and sign changes,
+\[
+ X=\begin{pmatrix}g&w\\0&X'\end{pmatrix},\qquad \tfrac12<g\le1 .
+\]
+Here $X'$ is an $(M-1)\times(N-1)$ $\lambda$-matrix, and if $w'=w\sqrt{(\lambda-1)/(\lambda-g^2)}$, then the matrix with the rows $(1,w')$ and $(0,X')$ is an admissible
+$\lambda$-matrix.
+\end{corollary}
+
+\begin{proof}
+A row $a$ with maximal $\Lambda_{aa}$ has a pure column by Lemma~\ref{lem:pure}(b). Since $\abs{w}^2=\lambda-g^2\ge\lambda-1$, the vector $w'$ is not longer than $w$;
+it has the same direction, and $\abs{w'}^2=\lambda-1$.
+\end{proof}
+
+We call the row $(1,w')$ a \emph{hub}.
+
+\subsection{Eliminating a row}
+
+\begin{lemma}\label{lem:elim}
+Let $X$ be an $M\times N$ $\lambda$-matrix, $s=\sqrt\lambda$, and let $\norm{x_r}_1\le g_r$ for all $r$. Choose a row of $X$, let $x_1,\dots,x_N$ now denote its entries, and
+suppose (after sign changes of columns) that they are $\ge0$. Let $y_r\in\R^{M-1}$ be the $r$-th column without its entry $x_r$, so that $\norm{y_r}_1\le g_r-x_r$.
+\begin{enumerate}[label=\textup{(E\arabic*)},nosep]
+\item For any $k$ the vectors $y_r-\dfrac{x_r}{s+x_k}\,y_k$, $r\ne k$, are the columns of an $(M-1)\times(N-1)$ $\lambda$-matrix. Their norms are at most
+$g'_r=g_r-x_r(1-V)$, where $V=\dfrac{g_k-x_k}{s+x_k}$.
+\item Let $l\ne k$, $x_l<s$ and $h=\sqrt{\lambda-x_l^2}$. The vectors $\dfrac shy_l$ and $y_r-\dfrac{x_r}{h+x_k}\Bigl(y_k-\dfrac{x_l}{h}y_l\Bigr)$, $r\ne k,l$, are the columns of an
+$(M-1)\times(N-1)$ $\lambda$-matrix. Their norms are at most $g'_l=(g_l-x_l)\,s/h$ and $g'_r=g_r-x_r(1-V)$, where
+$V=\dfrac{1}{h+x_k}\Bigl(g_k-x_k+\dfrac{x_l}{h}(g_l-x_l)\Bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The bounds for the norms are clear. The other rows of $X$ lie in the orthogonal complement of $x=(x_1,\dots,x_N)$, so it is enough to show that
+the two linear maps $x^\perp\to\R^{N-1}$ preserve lengths. Let $y\perp x$ be a row vector. For (E1),
+\[
+ \sum_{r\ne k}\Bigl(y_r-\tfrac{x_ry_k}{s+x_k}\Bigr)^2=\sum_{r\ne k}y_r^2+\frac{2x_ky_k^2}{s+x_k}+\frac{(\lambda-x_k^2)y_k^2}{(s+x_k)^2}=\abs y^2 .
+\]
+For (E2) put $z=x_ly_l/h$ and $c=(y_k-z)/(h+x_k)$. As $\sum_{r\ne k,l}x_ry_r=-x_ky_k-hz$ and $\sum_{r\ne k,l}x_r^2=h^2-x_k^2$,
+\[
+ \sum_{r\ne k,l}(y_r-cx_r)^2-\sum_{r\ne k,l}y_r^2=2c(x_ky_k+hz)+c(h-x_k)(y_k-z)=c(h+x_k)(y_k+z)=y_k^2-z^2 ,
+\]
+and $\frac{\lambda}{h^2}y_l^2-z^2=y_l^2$.
+\end{proof}
+
+These are special cases of the elimination of \cite{W2}. If $V\le1$, then $g'_r\le g_r$ for $r\ne k,l$. In (E2) we also have $g'_l\le1$ if $g_l\le1$ and $\lambda\geq 1$, because
+$(1-x)^2\lambda\le\lambda-x^2$ for $0\le x\le1$.
+
+\section{\texorpdfstring{$f(5,7)$}{f(5,7)}}
+
+In this section $\lambda=\lambda_{5,7}$ and $s=\sqrt\lambda$.
+
+\subsection{The lower bound}
+
+Let $(s,y,v,w,a)$ be the solution near $(1.0121,\,0.9677,\,0.2097,\,0.0746,\,0.7157)$ of
+\begin{equation}\label{eq:sys57}
+ y^2+2v^2=s^2,\quad (1-y)y=2vw,\quad 2(1-y)^2+4w^2=s^2-1,\quad v+w+a=1,\quad 2a^2=s^2 .
+\end{equation}
+With $u=1-y$ the matrix
+\[
+ \begin{pmatrix}1&u&u&w&w&w&w\\0&y&0&-v&-v&0&0\\0&0&y&0&0&-v&-v\\0&0&0&a&-a&0&0\\0&0&0&0&0&a&-a\end{pmatrix}
+\]
+is a $\lambda$-matrix with $\lambda=s^2$, and all its column norms are $1$. Eliminating $w$ and $y$ from \eqref{eq:sys57} gives
+$v=\frac d2+\frac14\sqrt{3(\lambda-1)}$, $w=\frac d2-\frac14\sqrt{3(\lambda-1)}$ with $d=1-a$, and then equation \eqref{eq:57}. So $f(5,7)^2\ge\lambda_{5,7}$.
+
+\subsection{Every row has a large entry}
+
+\begin{lemma}[by computer]\label{lem:V46}
+Let $\kappa=\frac{2s}{2s+1}$. There is no admissible $4\times6$ $\lambda$-matrix $Y$ such that every row has an entry of absolute value $>\frac12$ and
+$\sum_l\min(1-\norm{y_l}_1,\frac\kappa2)\ge2\lambda-s$.
+\end{lemma}
+
+\begin{lemma}\label{lem:half}
+Every row of every admissible $5\times7$ $\lambda$-matrix has an entry of absolute value $>\frac12$.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be an admissible $M\times N$ $\lambda$-matrix with a row $x\ge0$ whose largest entry is $x_k=\alpha\le\frac12$, and let $g_r=\norm{x_r}_1$. We apply (E1). Since $g_k\le1$,
+\[
+ 1-V=\kappa(\alpha)+\frac{1-g_k}{s+\alpha}\,,\qquad \kappa(\alpha)=\frac{s-1+2\alpha}{s+\alpha}\,,
+\]
+and $\sum_{r\ne k}x_r\ge\sum_{r\ne k}x_r^2/\alpha=(\lambda-\alpha^2)/\alpha$. The function
+$h(\alpha)=\kappa(\alpha)(\lambda-\alpha^2)/\alpha=s(s-1)/\alpha+s+1-2\alpha$ is decreasing and $h(\frac12)=2\lambda-s$.
+
+First let $M=5$, $N=7$ and suppose that such a row exists. The new $4\times6$ $\lambda$-matrix $Y$ has $1-\norm{y_r}_1\ge\kappa(\alpha)x_r$. As $\kappa$ is increasing, $\kappa(\alpha)x_r\le\kappa(\frac12)\cdot\frac12=\frac\kappa2$. So
+$\sum_r\min(1-\norm{y_r}_1,\frac\kappa2)\ge h(\alpha)\ge2\lambda-s$. By Lemma~\ref{lem:V46} some row of $Y$ has no entry of absolute value $>\frac12$. Now we apply the first part to $Y$ and this row, with
+largest entry $\alpha'\le\frac12$, and get a $3\times5$ $\lambda$-matrix $Z$ with
+\begin{align*}
+ \sum_r\norm{z_r}_1&\le\sum_{r\ne k}g_r-h(\alpha')-(1-g_k)\frac{\lambda-\alpha'^2}{\alpha'(s+\alpha')}
+ \le\sum_{r\ne k}g_r-(1-g_k)-h(\tfrac12)\\
+ &=5-\sum_r(1-g_r)-h(\tfrac12)\le5-2(2\lambda-s),
+\end{align*}
+where $g_r=\norm{y_r}_1$ and we used $(s-\alpha')/\alpha'\ge1$. On the other hand $\norm{z_r}_1\ge\abs{z_r}^2$ because the norms are at most $1$, so $\sum_r\norm{z_r}_1\ge3\lambda$. But
+$2(2\lambda-s)>2.07$ and $5-3\lambda<1.93$, a contradiction.
+\end{proof}
+
+\subsection{Matrices with a hub}
+
+\begin{lemma}[by computer]\label{lem:H57}
+Let $X'$ be a $4\times6$ $\lambda$-matrix such that every row has an entry of absolute value $>\frac12$, and let $w\in\R^6$ be orthogonal to the rows of $X'$, $\abs w^2=\lambda-1$.
+Then $\abs{w_l}+\norm{x'_l}_1\ge1$ for some $l$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:57}]
+Suppose that $f(5,7)^2>\lambda$, and let $X$ be the admissible $\lambda'$-matrix from Lemma~\ref{lem:kkt} with $c_l=1$, $\lambda'>\lambda$. By Lemma~\ref{lem:half}, applied to $\sqrt{\lambda/\lambda'}X$, every row of
+$\sqrt{\lambda/\lambda'}X$ has an entry of absolute value $>\frac12$. By Corollary~\ref{cor:hub} there is an admissible $\lambda'$-matrix
+$\left(\begin{smallmatrix}1&w'\\0&X'\end{smallmatrix}\right)$, where the rows of $\sqrt{\lambda/\lambda'}X'$ have entries of absolute value $>\frac12$. Then $\sqrt{\lambda/\lambda'}X'$ and
+$w'\sqrt{(\lambda-1)/(\lambda'-1)}$ satisfy the assumptions of Lemma~\ref{lem:H57}. Both factors are $<1$, so all the sums in the lemma are $<1$, a contradiction.
+\end{proof}
+
+\section{\texorpdfstring{$f(6,8)$}{f(6,8)}}\label{sec:68}
+
+In this section $\lambda=\lambda_{3,4}=1.01492478937848709\ldots$ is defined by the system \eqref{eq:sys34} below, and $s=\sqrt\lambda$.
+
+\subsection{The lower bound}
+
+Let $(s,y,v,h)$ be the solution near $(1.0074,\,0.9649,\,0.2898,\,0.1170)$ of
+\begin{equation}\label{eq:sys34}
+ y^2+v^2=s^2,\quad (1-y)y=vh,\quad (1-y)^2+h^2=s^2-1,\quad s+v+h=\sqrt2 ,
+\end{equation}
+and let $t=s/\sqrt2$. The matrix
+\[
+ B=\begin{pmatrix}t&t&0&0\\ h/\sqrt2&-h/\sqrt2&1&1-y\\ -v/\sqrt2&v/\sqrt2&0&y\end{pmatrix}
+\]
+is a $\lambda$-matrix with column norms $1$, and so is $B\oplus B$. So $f(3,4)^2\ge\lambda$ and $f(6,8)\ge f(3,4)$. We show that
+$f(6,8)^2\le\lambda$. (This also proves again that $f(3,4)^2=\lambda$.) Two numbers will play a role,
+\[
+ z_1=\sqrt2-s=0.40677\ldots,\qquad z_2=\sqrt{\lambda-1}=0.12216\ldots .
+\]
+
+\subsection{The potential}
+
+Let $P\colon[0,1]\to[0,\frac34]$ be the continuous function that is linear between the $38$ nodes of Table~\ref{tab:P}. It satisfies
+\[
+ P(0)=0,\quad P(z_2)=\tfrac14,\quad P(z_1)=\tfrac12,\quad P(1)=\tfrac34 ,
+\]
+and all its slopes are at least $0.21$.
+
+\begin{table}[ht]
+\centering\small
+\caption{The potential $P$ (values multiplied by $10^4$).}\label{tab:P}
+\begin{tabular}{@{}r@{\ }r@{\quad}r@{\ }r@{\quad}r@{\ }r@{\quad}r@{\ }r@{\quad}r@{\ }r@{\quad}r@{\ }r@{\quad}r@{\ }r@{}}
+\toprule
+$0$&$0$&$z_2$&$2500$&$.24$&$3480$&$.36$&$4478$&$.50$&$5324$&$.70$&$6185$&$.90$&$7179$\\
+$.02$&$409$&$.14$&$2648$&$.26$&$3647$&$.38$&$4645$&$.54$&$5459$&$.74$&$6328$&$.93$&$7339$\\
+$.04$&$819$&$.16$&$2815$&$.28$&$3813$&$z_1$&$5000$&$.58$&$5651$&$.78$&$6541$&$.96$&$7409$\\
+$.06$&$1228$&$.18$&$2981$&$.30$&$3979$&$.43$&$5176$&$.62$&$5776$&$.82$&$6754$&$.98$&$7456$\\
+$.08$&$1637$&$.20$&$3147$&$.32$&$4146$&$.46$&$5240$&$.66$&$6100$&$.86$&$6966$&$1$&$7500$\\
+$.10$&$2046$&$.22$&$3314$&$.34$&$4312$&&&&&&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:S}
+Let $0\le M\le5$. Every admissible $M\times(M+2)$ $\lambda$-matrix $X$ satisfies
+\begin{equation}\label{eq:S}
+ \sum_{l=1}^{M+2}P(\norm{x_l}_1)\ge M .
+\end{equation}
+\end{proposition}
+
+There is equality for $\left(\begin{smallmatrix}1&z_2&0\end{smallmatrix}\right)$, for the $2\times3$ matrix
+$C=\left(\begin{smallmatrix}1&1-y&h\\0&y&-v\end{smallmatrix}\right)$ with a zero column added, and for direct sums of $(1\ z_2)$ and $C$. The matrix $C$ is what remains of $B$ after the elimination of
+its first row. Since $8\cdot\frac34=6$, inequality \eqref{eq:S} for $M=6$ would say that all columns of an
+admissible $6\times8$ $\lambda$-matrix have norm $1$, and this implies $f(6,8)^2\le\lambda$. For the induction we need two lemmas. A row is called \emph{dominated} if it has an entry of absolute value $>\frac9{10}$, and a matrix is called dominated if all its rows are.
+
+\begin{lemma}[Row Lemma; by computer, except near one point]\label{lem:row}
+Let $N\le8$, let $x\in\R^N$ with $x_r\ge0$, $\abs x^2=\lambda$ and $\max x_r\le\frac9{10}$, and let $x_r\le g_r\le1$. Then one of the eliminations in Lemma~\ref{lem:elim} has $V\le1$, and its
+bounds $g'_r$ satisfy
+\[
+ \sum_rP(g_r)-\sum_rP(g'_r)\ge1 .
+\]
+\end{lemma}
+
+\begin{lemma}[by computer]\label{lem:dom}
+\begin{enumerate}[label=(\alph*),nosep]
+\item Let $1\le M\le4$. Every dominated admissible $M\times(M+2)$ $\lambda$-matrix satisfies \eqref{eq:S}.
+\item There is no dominated admissible $5\times7$ $\lambda$-matrix.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{prop:S}]
+The case $M=0$ is trivial. Let $M\ge1$ and let $X$ be an admissible $M\times(M+2)$ $\lambda$-matrix. If $X$ is dominated, use Lemma~\ref{lem:dom}. Otherwise some row is not dominated. We apply Lemma~\ref{lem:row} to
+this row with $g_r=\norm{x_r}_1$. The elimination gives an $(M-1)\times(M+1)$ $\lambda$-matrix $X'$ with $\norm{x'_r}_1\le g'_r\le1$. By induction and since $P$ is increasing,
+$\sum_rP(g_r)\ge1+\sum_rP(g'_r)\ge1+\sum_rP(\norm{x'_r}_1)\ge M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:68}]
+Suppose that $f(6,8)^2>\lambda$, and let $X$ be the admissible $\lambda'$-matrix from Lemma~\ref{lem:kkt} with $c_l=1$, $\lambda'>\lambda$. All column norms of the $\lambda$-matrix $Y=\sqrt{\lambda/\lambda'}\,X$ are $<1$, and
+$P$ is strictly increasing. Hence $\sum_lP(\norm{y_l}_1)<6$. If some row of $Y$ is not dominated, then Lemma~\ref{lem:row} yields an admissible $5\times7$ $\lambda$-matrix $Y'$ with $\sum_rP(\norm{y'_r}_1)<5$,
+contrary to Proposition~\ref{prop:S}. So $Y$ is dominated. Then every row of $X$ has an entry $>\frac12$, and by Corollary~\ref{cor:hub} $X$ is, up to permutations and signs,
+$\left(\begin{smallmatrix}g&w\\0&X'\end{smallmatrix}\right)$ with a $5\times7$ $\lambda'$-matrix $X'$. But then $\sqrt{\lambda/\lambda'}\,X'$ is a dominated admissible $5\times7$ $\lambda$-matrix, contrary to Lemma~\ref{lem:dom}(b).
+\end{proof}
+
+\begin{remark}
+The elimination loses nothing at the matrix $B\oplus B$: it removes the rows $(t,t)$ first, and what remains is $C\oplus C$. The proof uses $K=N-M=2$ only in Lemma~\ref{lem:dom} and through $N\le8$ in Lemma~\ref{lem:row}. If \eqref{eq:S} were true, with some potential of this kind, for all
+$M\times(M+K)$ matrices and all $K$, then $f(3k,4k)=f(3,4)$ would follow for all $k$. Numerical experiments with $K\le3$ are consistent with this, but we have no proof.
+\end{remark}
+
+\subsection{The Row Lemma}\label{sec:row}
+
+The row $(t,t,0,\dots,0)$ with $g_1=g_2=1$ is critical. Here $t=0.71236\ldots$, both eliminations (E2) with $\{k,l\}=\{1,2\}$ give one new column of norm $(1-t)s/t=\sqrt2-s=z_1$ and leave the other columns
+unchanged, and the gain is $2P(1)-P(z_1)=1$. Near this row the lemma is proved by hand.
+
+\begin{lemma}\label{lem:local}
+Lemma~\ref{lem:row} holds if $x_1,x_2\in[0.683,0.742]$ and $g_1,g_2\in[0.97,1]$.
+\end{lemma}
+
+\begin{proof}
+Let $x_1\ge x_2$, $\sigma_i=1-g_i\in[0,0.03]$ and $\varepsilon=(\sum_{r\ge3}x_r^2)^{1/2}$, so $x_1^2+x_2^2+\varepsilon^2=\lambda$. Let $A$ and $B$ be the gains $\sum P(g_r)-\sum P(g'_r)$ of (E2) with $(l,k)=(1,2)$ and
+$(l,k)=(2,1)$. Put $p(x)=z_1-(1-x)s/\sqrt{\lambda-x^2}$. Then $p(t)=0$, and $p'(x)=s(\lambda-x)(\lambda-x^2)^{-3/2}$ is increasing on $[0.683,0.742]$ with values in $[0.823,0.869]$.
+
+Consider $A$; let $h_1=\sqrt{\lambda-x_1^2}$, so $s/h_1\ge1.36$. We have $z_1-g'_1=p(x_1)+\sigma_1s/h_1$ and $0.33\le g_1'\le0.432$. The slopes of $P$ are at least $0.83$ on $[0.33,z_1]$ and at most $0.758$ on $[z_1,0.432]$, so
+$P(z_1)-P(g'_1)\ge0.758\,(z_1-g'_1)$ in all cases. On $[0.96,1]$ the slopes are at most $0.235$, so $P(g_i)\ge\frac34-0.235\,\sigma_i$. Finally $V\le(0.317+0.293)/(0.681+0.683)<0.49$, so the columns $r\ge3$ contribute at least
+$0.21\cdot0.51\sum_{r\ge3}x_r\ge0.107\,\varepsilon$. Together, and by symmetry for $B$,
+\begin{align*}
+ A-1&\ge0.758\,p(x_1)+0.795\,\sigma_1-0.235\,\sigma_2+0.107\,\varepsilon,\\
+ B-1&\ge0.758\,p(x_2)-0.235\,\sigma_1+0.795\,\sigma_2+0.107\,\varepsilon .
+\end{align*}
+Suppose that both left sides are negative. We add $0.795$ times the first and $0.235$ times the second inequality, drop the nonnegative term with $\sigma_1$ and divide by $0.758$:
+\begin{equation}\label{eq:F}
+ 0.795\,p(x_1)+0.235\,p(x_2)+0.145\,\varepsilon<0 .
+\end{equation}
+If $x_1=t+u$ with $u\ge0$, then $x_2=t-w$ with $w(t+x_2)=u(2t+u)+\varepsilon^2$. Here $(2t+u)/(t+x_2)\le1.0424$ and $t+x_2\ge1.395$, so the left side of \eqref{eq:F} is at least
+\[
+ (0.795\cdot0.823-0.235\cdot0.869\cdot1.0424)\,u+(0.145-0.147\,\varepsilon)\,\varepsilon\ge0 ,
+\]
+because $\varepsilon^2\le\lambda-2\cdot0.683^2<0.083$. If $x_1<t$, let $w=t-x_2\ge t-x_1$. Then the left side of \eqref{eq:F} is at least $-0.869\cdot1.03\,w+0.145\,\varepsilon$, and
+$\varepsilon^2\ge t^2-x_2^2=w(2t-w)\ge1.39\,w$. This is at least $(0.17-0.896\sqrt w)\sqrt w\ge0$, because $w\le0.03$. Both cases contradict \eqref{eq:F}.
+\end{proof}
+
+For the rest of the parameter domain the lemma is checked by the computer as follows. Let $x_1$ be the largest entry; then $\sqrt{\lambda/8}\le x_1\le\frac9{10}$. If $V\le1$, no column $r\neq k,l$ loses, since $P$ is increasing. For a small box of values
+$(x_1,g_1)$ and a small cell of values $(x_r,g_r)$ of another column we call the cell \emph{good} if one of the eliminations (E2) with $\{k,l\}=\{1,r\}$ or (E1) with $k=r$ gains at least $1$ from the columns $1$ and $r$ alone, for all
+values in the box and in the cell, or if both columns lie in the range of Lemma~\ref{lem:local}. If no column of the row lies in a good cell, we use (E1) with $k=1$. Its gain is
+\[
+ P(g_1)+\sum_{r\ge2}\bigl(P(g_r)-P(g_r-x_r(1-V))\bigr) ,
+\]
+and we need a lower bound under the condition $\sum_{r\ge2}x_r^2=\lambda-x_1^2$. Each cell that is not good gives a lower bound for one term and an upper bound for $x_r^2$, and entries $x_r\le0.01$ contribute at least a multiple of $x_r^2$ because the slopes
+of $P$ are bounded from below. So the minimum is bounded by a knapsack problem, which is solved by dynamic programming with rounding in the safe direction. The boxes are subdivided until the bound exceeds $1$.
+
+\section{\texorpdfstring{$f(5,8)$}{f(5,8)}}\label{sec:58}
+
+In this section $\delta=\sqrt{17}-4=0.12310\ldots$, $\lambda=298-72\sqrt{17}=1.13639\ldots$, $s=\sqrt\lambda=9\sqrt2-2\sqrt{34}$,
+$t=s/\sqrt2=1-2\delta$ and $z_1=\sqrt2-s=2\sqrt2\,\delta=0.34819\ldots$ We have $\lambda=2t^2=1+9\delta^2$.
+
+\subsection{The lower bound and the potential}
+
+The matrix
+\[
+ \begin{pmatrix}1&0&\frac32\delta&\frac32\delta&\frac32\delta&\frac32\delta&0&0\\
+ 0&1&\frac12\delta&\frac12\delta&-\frac12\delta&-\frac12\delta&2\delta&2\delta\\
+ 0&0&t&-t&0&0&0&0\\0&0&0&0&t&-t&0&0\\0&0&0&0&0&0&t&-t\end{pmatrix}
+\]
+is a $\lambda$-matrix, and its column norms are $1$ because $2\delta+t=1$. So $f(5,8)^2\ge\lambda$. For the upper bound we use the potential $P\colon[0,1]\to\R$ that is linear between the nodes
+\[
+ P(0)=0.065,\quad P(z_1)=\tfrac14,\quad P(0.3645)=0.39622,\quad P(1)=\tfrac58 .
+\]
+Its slopes are $c=0.5313\ldots$, $C=8.9679\ldots$ and $d=0.36$.
+
+\begin{proposition}\label{prop:S58}
+Let $0\le M\le5$. Every admissible $M\times(M+3)$ $\lambda$-matrix $X$ satisfies
+\begin{equation}\label{eq:S58}
+ \sum_{l=1}^{M+3}P(\norm{x_l}_1)\ge M .
+\end{equation}
+\end{proposition}
+
+There is equality for the matrix above, and for what remains of it when one, two or three of the rows $(t,-t)$ are eliminated. Since $8P(1)=5$, the theorem follows from the case $M=5$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:58}]
+Suppose that $f(5,8)^2>\lambda$, and let $X$ be an admissible $5\times8$ $\lambda'$-matrix with $\lambda'>\lambda$. All column norms of the $\lambda$-matrix $\sqrt{\lambda/\lambda'}\,X$ are $<1$. Since $P$ is strictly increasing, the sum in \eqref{eq:S58} is less than $8P(1)=5$ for this matrix, contrary to Proposition~\ref{prop:S58}.
+\end{proof}
+
+\subsection{The induction}
+
+Let $x\in\R^N$ with $\abs x^2=\lambda$, and let $\abs{x_r}\le g_r\le1$ for all $r$. We say that $x$ is \emph{good for} $g$ if one of the eliminations of Lemma~\ref{lem:elim} has $V\le1$, and its bounds $g'_r$ satisfy
+$\sum_rP(g_r)-\sum_rP(g'_r)\ge1$. A row of an admissible matrix $X$ is called \emph{good} if it is good for the column norms $g_r=\norm{x_r}_1$. If \eqref{eq:S58} holds for $M-1$ and fails for the $M\times(M+3)$ matrix $X$, then $X$ has no good row.
+
+\begin{lemma}[Spread rows; by computer]\label{lem:row58}
+Let $N\le8$, and let $x\in\R^N$ with $\abs x^2=\lambda$ and $\abs{x_r}\le0.55$ for all $r$. Then $x$ is good for all $g$ with $\abs{x_r}\le g_r\le1$.
+\end{lemma}
+
+\begin{lemma}\label{lem:local58}
+Let $x\in\R^N$ with $\abs x^2=\lambda$, and suppose that two entries of $x$ have absolute values in $[t-\frac1{500},t+\frac1{500}]$. Then $x$ is good for all $g$ with $\abs{x_r}\le g_r\le1$.
+\end{lemma}
+
+\begin{lemma}\label{lem:hub58}
+Let $1\le M\le5$, and suppose that \eqref{eq:S58} holds for $M-1$ and fails for some admissible $M\times(M+3)$ $\lambda$-matrix. Then it fails for an admissible $\lambda$-matrix of the form
+$\left(\begin{smallmatrix}1&w\\0&X'\end{smallmatrix}\right)$.
+\end{lemma}
+
+\begin{lemma}[by computer]\label{lem:S58}
+Let $2\le M\le5$. There is no admissible $M\times(M+3)$ $\lambda$-matrix $\left(\begin{smallmatrix}1&w\\0&X'\end{smallmatrix}\right)$ for which \eqref{eq:S58} fails, such that no row below the first one is good and every row of $X'$ has an entry of
+absolute value $>0.55$.
+\end{lemma}
+
+\begin{proof}[Proof of Proposition~\ref{prop:S58}]
+For $M=0$ the sum is $3P(0)>0$. Let $M\ge1$, suppose that \eqref{eq:S58} holds for $M-1$ and fails for $M$, and take the matrix from Lemma~\ref{lem:hub58}. It has no good row, so by Lemma~\ref{lem:row58} every row has an entry of absolute value $>0.55$. For $M\ge2$ this
+contradicts Lemma~\ref{lem:S58}. For $M=1$ the matrix is $(1,w)$ with $\abs w=\sqrt{\lambda-1}=3\delta$. Since $P(z)\ge P(0)+cz$ on $[0,1]$, the sum is at least $\frac58+3P(0)+c\norm w_1\ge\frac58+0.195+3c\delta>1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:hub58}]
+Let \eqref{eq:S58} fail for $X$, and let $c_l=\norm{x_l}_1$; columns with $c_l=0$ can be ignored in the following. We apply Lemma~\ref{lem:kkt} with $\lambda_1=\lambda$ and a sequence $\lambda_*\to\lambda$. By Lemma~\ref{lem:pure}(b), each of the matrices that we get has a row
+in which every entry of absolute value $>\frac12$ is the only nonzero entry of its column. By compactness we find a $\lambda_0$-matrix $Y_0$ with $\lambda_0\ge\lambda$ and column norms $\le c_l$ that has such a row $a$, too. The matrix $Y=\sqrt{\lambda/\lambda_0}\,Y_0$ also has column norms $\le c_l$, so \eqref{eq:S58} fails for $Y$, and $Y$ has
+no good row. By Lemma~\ref{lem:row58} the row $a$ of $Y$ has an entry of absolute value $>\frac12$, and its column is pure. So, up to permutations and signs, $Y=\left(\begin{smallmatrix}g&w\\0&X'\end{smallmatrix}\right)$ with $\frac12<g\le1$ and
+$\abs w^2=\lambda-g^2$. We replace $g$ by $1$ and $w$ by the shorter vector $w'=w\sqrt{(\lambda-1)/(\lambda-g^2)}$. The first column increases the sum in \eqref{eq:S58} by $d(1-g)$. Since all slopes of $P$ are at least $d$, the other columns decrease it by at least
+$d(\norm w_1-\norm{w'}_1)\ge d(\abs w-\abs{w'})=d\bigl(\sqrt{\lambda-g^2}-\sqrt{\lambda-1}\bigr)$. The function $g+\sqrt{\lambda-g^2}$ is concave, and its value at $g=\frac12$ is larger than its value $1+\sqrt{\lambda-1}$ at $g=1$. So the sum does not increase, and \eqref{eq:S58} fails for the new matrix.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:local58}]
+Let $x_i=t+u_i$, $i=1,2$, be the two entries, $\abs{u_i}\le\frac1{500}$, and $\sigma_i=1-g_i\ge0$. Put $\varepsilon=(\sum_{r\ge3}x_r^2)^{1/2}$, so that $\varepsilon^2=-\sum_i(2tu_i+u_i^2)$. As in the proof of Lemma~\ref{lem:local} let $A$ and $B$ be the gains of (E2) with $(l,k)=(1,2)$ and $(2,1)$, and
+$p(x)=z_1-(1-x)s/\sqrt{\lambda-x^2}$. Now $p(t)=0$ and $0.949\le p'\le0.956$ in the relevant interval. The new norm in $A$ is $z_1-e_1$ with $e_1=p(x_1)+\sigma_1s/\sqrt{\lambda-x_1^2}$, where $s/\sqrt{\lambda-x_i^2}\ge1.41$. Let $\varphi(e)=ce$ for $e\ge0$ and $\varphi(e)=Ce$ for $e<0$. Since $V<0.3332$, the columns $r\ge3$ contribute at least
+$0.24\,\varepsilon$, and
+\begin{equation}\label{eq:AB58}
+ A-1\ge\varphi(e_1)-0.36(\sigma_1+\sigma_2)+0.24\,\varepsilon,\qquad B-1\ge\varphi(e_2)-0.36(\sigma_1+\sigma_2)+0.24\,\varepsilon .
+\end{equation}
+In all cases $\varphi(e_i)\ge-8.574\,\abs{u_i}+0.749\,\sigma_i$ if $u_i\le0$, and $\varphi(e_i)\ge c\,p(x_i)+0.749\,\sigma_i$ if $e_i\ge0$.
+
+\emph{Case 1: $u_1,u_2\le0$.} Let $\abs{u_1}\le\abs{u_2}$ and $\omega=\abs{u_1}+\abs{u_2}\le\frac1{250}$. Then $\varepsilon^2\ge(2t-\frac1{500})\omega\ge1.5\,\omega$, so $0.24\,\varepsilon\ge0.2928\sqrt\omega$. If $\sigma_1\ge\sigma_2$, then
+$A-1\ge-4.287\,\omega+0.389\,\sigma_1-0.36\,\sigma_2+0.2928\sqrt\omega\ge0$. Let $\sigma_1<\sigma_2$. If $e_2\ge0$, then $B-1\ge-0.508\,\omega+0.029\,\sigma_2+0.2928\sqrt\omega\ge0$. If $e_2<0$, then $\sigma_1<\sigma_2<0.6781\,\omega$ and
+$A-1\ge-(4.287+0.36\cdot0.6781)\,\omega+0.2928\sqrt\omega\ge0$.
+
+\emph{Case 2: one of the $u_i$ is positive}, say $u_1>0$. Then $u_2<0$ and $\abs{u_2}\le1.003\,u_1+0.668\,\varepsilon^2$. We have $e_1>0$. If $A<1$, then \eqref{eq:AB58} gives $0.36\,\sigma_2>0.504\,u_1+0.389\,\sigma_1+0.24\,\varepsilon$, hence
+\[
+ 0.389\,\sigma_2\ge0.5445\,u_1+0.42\,\sigma_1+0.259\,\varepsilon .
+\]
+In particular $e_2>0$, and $B-1\ge0.389\,\sigma_2-0.36\,\sigma_1-0.508\,\abs{u_2}+0.24\,\varepsilon\ge(0.5445-0.5096)u_1+0.06\,\sigma_1+0.499\,\varepsilon-0.3394\,\varepsilon^2\ge0$, because $\varepsilon<1.4$.
+\end{proof}
+
+\section{The computations}\label{sec:comp}
+
+The programs, problem files and logs are in the folder \texttt{cube78} of \url{https://github.com/GeoYWang/cube-in-cube}; \texttt{src/run\_all.py} repeats everything, and its numbers do not depend on the processor.
+
+\subsection{Canonical form}
+
+Let $X$ be an $M\times N$ $\lambda$-matrix, admissible, such that every row has an entry of absolute value $>\alpha$, where $\alpha\ge\frac12$. In Lemmas~\ref{lem:H57} and~\ref{lem:S58} this is the matrix $X'$, and there is an additional vector $w$, which we write as row $M+1$. The largest entries of different rows are in different columns. After permutations and sign changes the
+largest entry of row $i\le M$ is $x_{ii}>\alpha$, and $x_{11}\ge\dots\ge x_{MM}$. If there is no vector $w$, we may further assume that $x_{i,M+1}\ge0$ for all $i$ and $x_{M,M+1}\ge\dots\ge x_{M,N}\ge0$. If there is a vector $w$, we may
+assume that $w\ge0$ and $x_{M,M+1}\le\dots\le x_{M,N}$. Let $U$ be the $N\times m$ matrix whose rows $u_1,\dots,u_N$ are the columns of $X$, divided by $s$, and the entries of $w$, divided by $\sqrt{\lambda-1}$. Then $U^TU=I$, and
+the norm of the $l$-th column is $s\abs{u_l}_c$, where $\abs u_c=\sum_ic_i\abs{u_i}$, $c_i=1$ for $i\le M$ and $c_{M+1}=\sqrt{(\lambda-1)/\lambda}$. Here $m$ is the number of rows including $w$. These conditions define a box in $\R^{N\times m}$ and a list of linear inequalities.
+
+\subsection{Certificates}
+
+Let $\rho\colon[0,T]\to\R$ be piecewise linear, where $T\ge1/s$. We want to show that a box $\mathcal B=\prod_l\mathcal B_l$ contains no $U$ with $U^TU=I$, $\abs{u_l}_c\le T$ for all $l$ and $\sum_l\rho(\abs{u_l}_c)\ge\nu$. In Lemma~\ref{lem:V46} we take
+$\rho(\tau)=\min(\frac{\kappa}{2s},T-\tau)$ and $\nu=(2\lambda-s)/s$; in Lemma~\ref{lem:dom}(a) we take $\rho(\tau)=-P(s\tau)$ and $\nu=-M$; in Lemma~\ref{lem:S58} we take $\rho(\tau)=-P(s\tau)$ and $\nu=-(M-\frac58)$ with the number $M$ of that lemma, because the first column $(1,0,\dots,0)^T$ is omitted. In the other searches there is no such condition, and we take $\rho(\tau)=T-\tau$ and $\nu=0$.
+
+\begin{lemma}\label{lem:cert}
+Let $\Lambda$ be a symmetric $m\times m$ matrix and $M_l=\max\{u\Lambda u^T+\rho(\abs u_c):u\in\mathcal B_l,\ \abs u_c\le T\}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\tr\Lambda+\nu>\sum_lM_l$, then $\mathcal B$ contains no such $U$.
+\item If $\Lambda_{ii}\ge0$ and $2\abs{\Lambda_{ik}}\le\Lambda_{ii}c_k/c_i+\Lambda_{kk}c_i/c_k$ for all $i\neq k$, then $M_l$ is attained at a point $u$ of the following kind: all coordinates but one are $0$ or an end of their interval, and the remaining coordinate $u_f$ is $0$, or an end
+of the interval of all admissible values, or a value for which $\abs u_c$ is a node of $\rho$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Otherwise $\tr\Lambda+\nu\le\tr(\Lambda U^TU)+\sum_l\rho(\abs{u_l}_c)=\sum_l(u_l\Lambda u_l^T+\rho(\abs{u_l}_c))\le\sum_lM_l$. (b) Consider a maximum point $u$, and suppose that two coordinates $u_i,u_k$ are neither $0$ nor ends of their intervals. If we move $u$ along the line
+in the $(i,k)$-plane on which $c_i\abs{u_i}+c_k\abs{u_k}$ is constant, then $\rho(\abs u_c)$ does not change and the function is a quadratic polynomial with nonnegative second derivative $2\Lambda_{ii}/c_i^2+2\Lambda_{kk}/c_k^2\pm4\Lambda_{ik}/(c_ic_k)$. So it does not decrease in one of the two directions, until one of the coordinates becomes $0$ or
+an end of its interval. When only one such coordinate $u_f$ is left, the function is convex in $u_f$ between the points named in (b).
+\end{proof}
+
+A search is a binary tree of boxes. A box is split at a coordinate, or it is reduced by \emph{cuts}: a slab at one side of the box is removed if Lemma~\ref{lem:cert} shows that it contains no solution. In between, simple consequences of $\abs{u_l}_c\le T$, of the condition with $\rho$,
+of the canonical form and of $U^TU=I$ (unit columns, orthogonal columns, rows of length at most $1$) are used to shrink the intervals. A leaf is closed by Lemma~\ref{lem:cert}, by an empty interval, because the box lies in one of the \emph{local boxes} of Section~\ref{sec:loc}, or by the \emph{row rule} of Section~\ref{sec:rule}. The matrices $\Lambda$ are found by column generation in floating point
+arithmetic by the program \texttt{engine.cpp}. Nothing in this program has to be trusted: it writes the tree and all $\Lambda$ to a pipe, and the program \texttt{checker.cpp} rebuilds the tree from the root box and verifies every step with Lemma~\ref{lem:cert}. The checker uses double precision
+with all box corners, cuts and data being dyadic rationals; every $M_l$ is increased by $10^{-11}(2+\sum_{i,k}\abs{\Lambda_{ik}})$, which is more than a hundred times the possible rounding error, and all intervals are rounded outwards to multiples of $2^{-24}$.
+
+\subsection{The row rule}\label{sec:rule}
+
+In Lemma~\ref{lem:S58} a box is also closed if some row $i\le M$ of $X$ is good for every $U$ in the box. The checker verifies this with bounds $a_r\le\abs{x_r}\le b_r$ for the entries of the row and with bounds for the numbers $R_r=g_r-\abs{x_r}$, which it computes from the box. In (E1) and (E2) the number $V$ is
+increasing in $R_k$, $R_l$ and $\abs{x_l}$ and decreasing in $\abs{x_k}$; this gives an upper bound $V^*$ for $V$, which has to be at most $1$. The column $k$ gains $P(g_k)$. The columns $r\ne k,l$ together gain at least $\sum_r\min_{g_r}\bigl(P(g_r)-P(g_r-a_r(1-V^*))\bigr)$ and also at least $d(1-V^*)\sqrt{\lambda-b_k^2-b_l^2}$. The gain
+$P(g_l)-P(g'_l)$ of the column $l$ is bounded from below on a $6\times6$ grid of cells for $(\abs{x_l},R_l)$. If $\abs{x_k}$ and $\abs{x_l}$ are in $[t-\frac1{500},t+\frac1{500}]$ in the whole box, Lemma~\ref{lem:local58} is used.
+
+\subsection{Local boxes}\label{sec:loc}
+
+In Lemma~\ref{lem:H57}, in Lemma~\ref{lem:dom}(a), and in Lemma~\ref{lem:S58} for $M=2$ there are extremal matrices, and near them no box can be closed by Lemma~\ref{lem:cert}. (For $M\ge3$ the extremal matrices in Lemma~\ref{lem:S58} have a row $(t,-t)$, and the row rule applies.) Let $W$ be an extremal matrix in canonical form. It is given by the solutions of \eqref{eq:sys57} or \eqref{eq:sys34}, or, in the last case, by
+$\left(\begin{smallmatrix}1&0&\frac3{\sqrt2}\delta&\frac3{\sqrt2}\delta&0\\0&1&\frac1{\sqrt2}\delta&-\frac1{\sqrt2}\delta&2\sqrt2\delta\end{smallmatrix}\right)$, where each of the two rows can play the role of the hub. We write $U=W+\theta E$ with $\max\abs{E_{li}}=1$ and
+$0<\theta\le R$. From $U^TU=I=W^TW$ we get, for all $i,k$,
+\[
+ \Bigl\lvert\sum_l(W_{li}E_{lk}+W_{lk}E_{li})\Bigr\rvert=\theta\Bigl\lvert\sum_lE_{li}E_{lk}\Bigr\rvert\le\frac R2\sum_l(\abs{E_{li}}+\abs{E_{lk}}) ,
+\]
+and the change of $\abs{u_l}_c$, divided by $\theta$, is at least $\sum_{W_{li}\ne0}c_i\sgn(W_{li})E_{li}+\sum_{W_{li}=0}c_i\abs{E_{li}}$. So the smallest possible value of the largest relative change of a column norm is bounded from below by a linear program for each face $E_{li}=\pm1$ of the cube $\max\abs{E}=1$. For Lemma~\ref{lem:H57} its value is
+positive for $R=0.01901$ (in the coordinates of $w$ the box is twice as wide), so $U\neq W$ in this box has a column of norm $>1$. For Lemma~\ref{lem:dom}(a) we bound in the same way the change of $\sum_lP$, using chord slopes of $P$ on both sides of the norms $0,z_2,z_1,1$ of $W$. The
+values are positive for $R=0.0101$ if $M\le3$ and for $R=0.0066$ if $M=4$. In the same way we get $R=0.0081$ for Lemma~\ref{lem:S58} with $M=2$, where the norms are $z_1$ and $1$. The bounds for these linear programs are computed from approximate dual solutions in rational interval arithmetic, with enclosures of width $<10^{-47}$ for the numbers in \eqref{eq:sys57} and
+\eqref{eq:sys34} that are proved by Krawczyk's method.
+
+\subsection{Computations with one row}
+
+Lemma~\ref{lem:row} is checked by \texttt{rowlemma.cpp} as described in Section~\ref{sec:row}, with $217\,089$ boxes and about $6.3\cdot10^8$ cells. Lemma~\ref{lem:row58} is checked by the same program with the potential of Section~\ref{sec:58}; no exception near a critical row is needed, and there are $99\,520$ boxes and about $2.6\cdot10^8$ cells.
+
+\subsection{Results}
+
+Table~\ref{tab:runs} lists the searches. ``Local'' is the number of leaves that lie in a local box, ``rows'' is the number of leaves that are closed by the row rule, and ``margin'' is the smallest value of $\tr\Lambda+\nu-\sum_lM_l$, after all roundings, over all leaves and cuts.
+
+\begin{table}[ht]
+\centering\small
+\caption{The eleven searches. In every case the checker reports \texttt{PASS} with $0$ failures.}\label{tab:runs}
+\begin{tabular}{@{}llrrrrrl@{}}
+\toprule
+Name & Statement & Boxes & Leaves & Cuts & Local & Rows & Margin\\
+\midrule
+\texttt{V46} & Lemma~\ref{lem:V46} & 45 & 22 & 617 & 0 & 0 & $1.4\cdot10^{-5}$\\
+\texttt{H57} & Lemma~\ref{lem:H57} & 567\,917 & 257\,919 & 3\,664\,305 & 6 & 0 & $1.0\cdot10^{-6}$\\
+\midrule
+\texttt{D1} & Lemma~\ref{lem:dom}(a), $M=1$ & 3 & 0 & 2 & 1 & 0 & $0.14$\\
+\texttt{D2} & Lemma~\ref{lem:dom}(a), $M=2$ & 55 & 6 & 73 & 3 & 0 & $2.6\cdot10^{-3}$\\
+\texttt{D3} & Lemma~\ref{lem:dom}(a), $M=3$ & 461 & 189 & 1\,570 & 8 & 0 & $2.4\cdot10^{-5}$\\
+\texttt{D4} & Lemma~\ref{lem:dom}(a), $M=4$ & 3\,721 & 1\,721 & 24\,354 & 19 & 0 & $1.5\cdot10^{-6}$\\
+\texttt{E5} & Lemma~\ref{lem:dom}(b) & 49\,201 & 22\,946 & 466\,374 & 0 & 0 & $1.3\cdot10^{-6}$\\
+\midrule
+\texttt{S2} & Lemma~\ref{lem:S58}, $M=2$ & 149 & 37 & 391 & 4 & 0 & $9.5\cdot10^{-6}$\\
+\texttt{S3} & Lemma~\ref{lem:S58}, $M=3$ & 8\,585 & 3\,207 & 39\,257 & 0 & 83 & $1.2\cdot10^{-6}$\\
+\texttt{S4} & Lemma~\ref{lem:S58}, $M=4$ & 108\,177 & 50\,139 & 840\,149 & 0 & 914 & $1.0\cdot10^{-6}$\\
+\texttt{S5} & Lemma~\ref{lem:S58}, $M=5$ & 486\,853 & 233\,094 & 5\,820\,724 & 0 & 3\,654 & $1.0\cdot10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The inequalities in the computations with one row are verified with a margin of at least $10^{-9}$ and those of the row rule with a margin of at least $5\cdot10^{-10}$, while the rounding errors are smaller than $10^{-12}$.
+All inequalities between constants that enter the problem files (rounding of $T$, $c$, $\rho$, $\nu$, root boxes, local boxes) and those that are used in the proofs of Lemmas~\ref{lem:half}, \ref{lem:local}, \ref{lem:local58}, \ref{lem:hub58} and of Proposition~\ref{prop:S58} are checked in rational interval arithmetic by \texttt{verify\_constants.py} and \texttt{local\_lemmas.py}.
+
+As further tests (folder \texttt{tests}), $3120$ certificates, sampled from all searches, were verified once more in exact rational arithmetic, and the known extremal matrices were followed through the trees: each of them ends in a local box or in a leaf closed by the row rule, as it must. The interval propagation and the bounds $M_l$ of the checker were tested in $10^6$ random cases, and the statements about single rows by numerical searches for counterexamples. Of $2757$ deliberately damaged certificate files the checker rejected all but $11$, and an exact check showed that these are still valid proofs.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{CFG} H. T. Croft, K. J. Falconer and R. K. Guy, \emph{Unsolved Problems in Geometry}, Springer, New
+York, 1991. \href{https://doi.org/10.1007/978-1-4612-0963-8}{doi:10.1007/978-1-4612-0963-8}
+
+\bibitem{L} T. J. Ligocki, \emph{Rupert: work on the generalized Rupert problem}, GitHub repository, commit
+7f0baee, 2026. \url{https://github.com/tjligocki/Rupert}
+
+\bibitem{Shultz} K. R. Pechenick DeVicci Shultz, \emph{Largest $m$-cube in an $n$-cube: partial solution}, preprint
+NSF-ITP-13-142, Kavli Institute for Theoretical Physics, Santa Barbara, 2013 (results of 1996, with a preface by
+G. Huber).
+
+\bibitem{W} Y. Wang, \emph{The largest $m$-cube in the unit $n$-cube: exact values for $(m,n)=(3,5)$, $(3,7)$ and
+$(4,6)$}, preprint, version~2.0, 2026,
+\href{https://doi.org/10.5281/zenodo.25807783}{doi:10.5281/zenodo.25807783}
+
+\bibitem{W2} Y. Wang, \emph{The largest $m$-cube in the unit $n$-cube when $n\equiv-d\pmod m$, $d\mid m$, and a question of Shultz}, preprint, 2026,
+\href{https://doi.org/10.5281/zenodo.25807853}{doi:10.5281/zenodo.25807853}
+
+\bibitem{XY} Z. Xiang and R. Yao, \emph{Polytope skeletons and Nieuwland constants}, preprint, 2026.
+\href{https://arxiv.org/abs/2612.43497}{arXiv:2612.43497}
+
+\end{thebibliography}
+
+\end{document}

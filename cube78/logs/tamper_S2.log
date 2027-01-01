@@ -1,0 +1,10 @@
+multipliers of a leaf set to zero          rejected 35 of 37, still a valid proof 2
+multipliers of a leaf negated              rejected 37 of 37
+leaf replaced by "empty"                   rejected 37 of 37
+leaf replaced by "inside local box 0"      rejected 37 of 37
+a cut moved by 0.3                         rejected 139 of 140, still a valid proof 1
+leaf replaced by "row 1 is good"           rejected 37 of 37
+a split or leaf record deleted             rejected 111 of 111
+stream truncated                           rejected 37 of 37
+row record replaced by "empty"             rejected 0 of 0
+TAMPER TEST PASS

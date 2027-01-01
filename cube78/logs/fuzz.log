@@ -1,0 +1,3 @@
+propagation: 1000000 random cases, solution lost 0, box wrongly declared empty 0, mean reduction of the box widths 60.8 %
+row maximum: 250000 boxes, 84920691 random points, above the bound 0, bound attained up to 1e-6 in 64 % of the boxes
+FUZZ PASS

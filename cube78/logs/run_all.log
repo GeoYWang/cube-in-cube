@@ -1,0 +1,27 @@
+V46 M 4 h 0 n 6 local boxes 0 potential nodes 0
+H57 M 4 h 1 n 6 local boxes 2 potential nodes 0
+D1 M 1 h 0 n 3 local boxes 1 potential nodes 38
+D2 M 2 h 0 n 4 local boxes 3 potential nodes 38
+D3 M 3 h 0 n 5 local boxes 4 potential nodes 38
+D4 M 4 h 0 n 6 local boxes 8 potential nodes 38
+E5 M 5 h 0 n 7 local boxes 0 potential nodes 0
+S2 M 1 h 1 n 4 local boxes 3 potential nodes 4
+S3 M 2 h 1 n 5 local boxes 0 potential nodes 4
+S4 M 3 h 1 n 6 local boxes 0 potential nodes 4
+S5 M 4 h 1 n 7 local boxes 0 potential nodes 4
+constants  PASS      0 s   CONSTANTS PASS
+local      PASS     10 s   LOCAL LEMMAS PASS
+row        PASS    105 s   PASS min slope 0.21000 boxes 217089 evaluations 325756 cells 628829041 smallest certified surplus 3.379e-05 failed 0
+row58      PASS      8 s   PASS min slope 0.36000 boxes 99520 evaluations 149320 cells 263479756 smallest certified surplus 1.669e-02 failed 0
+V46        PASS      0 s   PASS nodes 45 leaves 22 cuts 617 local 0 rows 0 block 0 empty 1 skipped 0 maxdepth 9 mismatches 0 fails 0 min margin 1.368e-05
+D1         PASS      0 s   PASS nodes 3 leaves 0 cuts 2 local 1 rows 0 block 0 empty 1 skipped 0 maxdepth 1 mismatches 0 fails 0 min margin 1.416e-01
+D2         PASS      0 s   PASS nodes 55 leaves 6 cuts 73 local 3 rows 0 block 0 empty 19 skipped 0 maxdepth 11 mismatches 0 fails 0 min margin 2.614e-03
+D3         PASS      0 s   PASS nodes 461 leaves 189 cuts 1570 local 8 rows 0 block 0 empty 34 skipped 0 maxdepth 23 mismatches 0 fails 0 min margin 2.359e-05
+D4         PASS      2 s   PASS nodes 3721 leaves 1721 cuts 24354 local 19 rows 0 block 0 empty 121 skipped 0 maxdepth 37 mismatches 0 fails 0 min margin 1.469e-06
+E5         PASS     17 s   PASS nodes 49201 leaves 22946 cuts 466374 local 0 rows 0 block 0 empty 1655 skipped 0 maxdepth 35 mismatches 0 fails 0 min margin 1.336e-06
+S2         PASS      0 s   PASS nodes 149 leaves 37 cuts 391 local 4 rows 0 block 0 empty 34 skipped 0 maxdepth 19 mismatches 0 fails 0 min margin 9.487e-06
+S3         PASS      1 s   PASS nodes 8585 leaves 3207 cuts 39257 local 0 rows 83 block 0 empty 1003 skipped 0 maxdepth 59 mismatches 0 fails 0 min margin 1.189e-06
+S4         PASS     20 s   PASS nodes 108177 leaves 50139 cuts 840149 local 0 rows 914 block 0 empty 3036 skipped 0 maxdepth 67 mismatches 0 fails 0 min margin 1.029e-06
+S5         PASS    224 s   PASS nodes 486853 leaves 233094 cuts 5820724 local 0 rows 3654 block 0 empty 6679 skipped 0 maxdepth 80 mismatches 0 fails 0 min margin 1.001e-06
+H57        PASS    184 s   PASS nodes 567917 leaves 257919 cuts 3664305 local 6 rows 0 block 0 empty 26034 skipped 0 maxdepth 65 mismatches 0 fails 0 min margin 9.967e-07
+ALL PASS

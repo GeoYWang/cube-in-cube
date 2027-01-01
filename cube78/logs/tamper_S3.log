@@ -1,0 +1,11 @@
+multipliers of a leaf set to zero          rejected 40 of 40
+multipliers of a leaf negated              rejected 40 of 40
+leaf replaced by "empty"                   rejected 40 of 40
+leaf replaced by "inside local box 0"      rejected 40 of 40
+a cut moved by 0.3                         rejected 40 of 40
+leaf replaced by "row 1 is good"           rejected 40 of 40
+leaf replaced by "row 2 is good"           rejected 40 of 40
+a split or leaf record deleted             rejected 40 of 40
+stream truncated                           rejected 40 of 40
+row record replaced by "empty"             rejected 40 of 40
+TAMPER TEST PASS

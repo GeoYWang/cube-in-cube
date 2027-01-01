@@ -1,0 +1,4 @@
+{"sec":60,"nodes":182898,"leaf":82115,"loc":0,"rowx":0,"blk":0,"bad":0,"stack":23,"prog":0.107122}
+{"sec":120,"nodes":367324,"leaf":166290,"loc":0,"rowx":0,"blk":0,"bad":0,"stack":17,"prog":0.394124}
+{"sec":180,"nodes":554093,"leaf":251414,"loc":6,"rowx":0,"blk":0,"bad":0,"stack":8,"prog":0.699219}
+{"done":true,"sec":184.4,"nodes":567917,"leaf":257919,"quick":16407,"fb":26034,"loc":6,"rowx":0,"blk":0,"bad":0,"skip":0,"maxdepth":65,"rounds":5164901,"orc":57814496,"piv":71617529,"shv":3664305,"trouble":1,"left":0,"prog":1.000000,"minmargin":2.518e-06}

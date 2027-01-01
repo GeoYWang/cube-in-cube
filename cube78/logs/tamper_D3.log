@@ -1,0 +1,8 @@
+multipliers of a leaf set to zero          rejected 183 of 189, still a valid proof 6
+multipliers of a leaf negated              rejected 189 of 189
+leaf replaced by "empty"                   rejected 189 of 189
+leaf replaced by "inside local box 0"      rejected 189 of 189
+a cut moved by 0.3                         rejected 314 of 315, still a valid proof 1
+a split or leaf record deleted             rejected 419 of 419
+stream truncated                           rejected 189 of 189
+TAMPER TEST PASS

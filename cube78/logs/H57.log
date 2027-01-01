@@ -1,0 +1,3 @@
+checked 262144 nodes, open 21, fails 0
+checked 524288 nodes, open 17, fails 0
+PASS nodes 567917 leaves 257919 cuts 3664305 local 6 rows 0 block 0 empty 26034 skipped 0 maxdepth 65 mismatches 0 fails 0 min margin 9.967e-07

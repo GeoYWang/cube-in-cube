@@ -1,0 +1,4 @@
+potential.txt, entries <= 0.9: 2000 local searches, 11629727 evaluations: smallest best gain 1.000000000 (median 1.0000), at x = 0.0000 0.0000 0.0000 0.7124 0.0000 0.7124 0.0000 0.0000, g = 1.0000 0.9999 1.0000 1.0000 0.5400 1.0000 1.0000 0.7400
+ROWS PASS
+potential58.txt, entries <= 0.55: 2000 local searches, 11107669 evaluations: smallest best gain 1.032533156 (median 1.0325), at x = 0.0000 0.5330 0.5330 0.0000 0.5330 0.5330 0.0000 0.0000, g = 1.0000 1.0000 0.9999 0.9997 0.9763 0.9618 0.3648 0.3645
+ROWS PASS
